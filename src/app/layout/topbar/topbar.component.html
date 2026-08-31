@@ -1,0 +1,53 @@
+<header class="flex items-center gap-3 flex-shrink-0"
+        style="height:64px;padding:0 20px;border-bottom:1px solid var(--border);background:var(--bg-card);">
+
+  <!-- Hamburger: mobile only, opens left sidebar drawer -->
+  @if (layout.isMobile()) {
+    <button (click)="layout.toggleSidebar()"
+            class="flex items-center justify-center rounded-xl flex-shrink-0 transition-all duration-200"
+            style="width:38px;height:38px;background:var(--bg-raised);border:1px solid var(--border);color:var(--text-secondary);font-size:18px;"
+            aria-label="Open menu">
+      ☰
+    </button>
+  }
+
+  <!-- Title / mobile logo -->
+  <div class="flex-1 min-w-0">
+    @if (layout.isMobile()) {
+      <button type="button" (click)="goHome()" class="rounded-lg cursor-pointer"
+              style="background:none;border:none;padding:0;" aria-label="Go to home">
+        <img [src]="theme.logoSrc()" alt="Propnut" class="brand-logo"
+             style="height:32px;width:auto;max-width:140px;object-fit:contain;" />
+      </button>
+    } @else {
+      <div class="font-display font-semibold truncate"
+           style="font-size:clamp(15px,2.5vw,20px);color:var(--text-primary);">
+        {{ nav.meta().title }}
+      </div>
+      <div class="hidden sm:block" style="font-size:11px;color:var(--text-muted);margin-top:2px;">
+        {{ nav.meta().subtitle }}
+      </div>
+    }
+  </div>
+
+  <!-- Actions -->
+  <div class="flex items-center gap-2 flex-shrink-0">
+    <!-- TODO: i18n — EN / AR language toggle (implement later)
+    <button class="hidden sm:flex text-xs px-3 py-1.5 rounded-full cursor-pointer transition-all duration-200"
+            style="border:1px solid var(--border);color:var(--text-secondary);background:transparent;">
+      🌐 EN / AR
+    </button>
+    -->
+    <app-login-button />
+
+    <!-- Right panel toggle: mobile only (hidden on search — map replaces insights) -->
+    @if (layout.isMobile() && nav.activeView() !== 'search') {
+      <button (click)="layout.toggleRightPanel()"
+              class="flex items-center justify-center rounded-xl flex-shrink-0 transition-all duration-200"
+              style="width:38px;height:38px;background:var(--bg-raised);border:1px solid var(--border);color:var(--text-secondary);font-size:16px;"
+              aria-label="Open insights panel">
+        📊
+      </button>
+    }
+  </div>
+</header>

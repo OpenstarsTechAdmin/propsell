@@ -1,0 +1,100 @@
+<div class="flex gap-3 view-fade" [class.flex-row-reverse]="message.role === 'user'">
+  @if (message.role === 'agent') {
+    <div class="flex items-center justify-center rounded-full text-xs font-medium flex-shrink-0 accent-avatar"
+         style="width:36px;height:36px;">{{ agentInitial }}</div>
+  } @else {
+    @if (auth.pictureUrl(); as photo) {
+      <img [src]="photo" [alt]="auth.displayName()"
+           class="rounded-full flex-shrink-0 object-cover"
+           style="width:36px;height:36px;border:1px solid var(--border-mid);" />
+    } @else {
+      <div class="flex items-center justify-center rounded-full text-xs font-medium flex-shrink-0"
+           style="width:36px;height:36px;background:var(--bg-raised);border:1px solid var(--border-mid);color:var(--text-primary);">
+        {{ userInitials() }}
+      </div>
+    }
+  }
+
+  <div class="flex flex-col gap-1.5" [class.items-end]="message.role === 'user'"
+       [style.maxWidth]="message.sources?.length ? '90%' : '72%'">
+    <div class="text-xs uppercase tracking-wide px-1" style="color:var(--text-muted);letter-spacing:0.06em;">
+      {{ message.role === 'agent' ? agentLabel : auth.displayName() }}
+    </div>
+
+    <div class="chat-markdown px-4 py-3.5 rounded-2xl text-sm leading-relaxed"
+         [style.background]="message.role === 'agent' ? 'var(--bg-raised)' : 'var(--user-bubble-bg)'"
+         [style.border]="message.role === 'agent' ? '1px solid var(--border)' : '1px solid var(--gold-border)'"
+         [style.borderTopLeftRadius]="message.role === 'agent' ? '4px' : '16px'"
+         [style.borderTopRightRadius]="message.role === 'user' ? '4px' : '16px'"
+         [style.color]="'var(--text-primary)'"
+         [innerHTML]="messageHtml()">
+    </div>
+
+    @if (message.sources?.length) {
+      <div class="rounded-2xl overflow-hidden mt-1 w-full" style="background:var(--bg-card);border:1px solid var(--border);">
+        <div class="flex items-center justify-between px-4 py-3" style="border-bottom:1px solid var(--border);">
+          <span class="uppercase tracking-wider" style="font-size:11px;color:var(--text-muted);letter-spacing:0.07em;">
+            Matched projects
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded-full" style="color:var(--gold);background:var(--gold-faint);border:1px solid var(--gold-border);">
+            {{ message.sources!.length }} project{{ message.sources!.length === 1 ? '' : 's' }}
+          </span>
+        </div>
+
+        @for (source of message.sources; track source.id) {
+          <button type="button" class="chat-source-row flex items-start gap-3.5 px-4 py-3.5 w-full text-left"
+               (click)="onSourceClick(source)"
+               [style.borderBottom]="$last ? 'none' : '1px solid var(--border)'"
+               [style.cursor]="hasCoords(source) ? 'pointer' : 'default'">
+            @if (thumbnail(source); as imageUrl) {
+              <img [src]="imageUrl" [alt]="source.project_name"
+                   class="rounded-lg flex-shrink-0 object-cover"
+                   style="width:56px;height:44px;border:1px solid var(--border);background:var(--bg-raised);" />
+            } @else {
+              <div class="flex items-center justify-center rounded-lg flex-shrink-0"
+                   style="width:56px;height:44px;background:linear-gradient(135deg,var(--bg-raised),var(--bg-hover));border:1px solid var(--border);font-size:20px;">
+                🏢
+              </div>
+            }
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium truncate" style="color:var(--text-primary);">{{ source.project_name }}</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">
+                {{ location(source) }}
+                @if (bhk(source); as configs) {
+                  · {{ configs }}
+                }
+              </div>
+              @if (source.builder_name) {
+                <div class="truncate" style="font-size:11px;color:var(--text-muted);margin-top:2px;">
+                  {{ source.builder_name }}
+                </div>
+              }
+              <div class="flex gap-1.5 mt-1.5 flex-wrap">
+                @if (price(source); as priceLabel) {
+                  <span class="text-xs px-1.5 py-0.5 rounded-lg"
+                        style="background:var(--gold-faint);border:1px solid var(--gold-border);color:var(--gold);">
+                    {{ priceLabel }}
+                  </span>
+                }
+                @if (source.status) {
+                  <span class="text-xs px-1.5 py-0.5 rounded-lg"
+                        style="border:1px solid var(--border);color:var(--text-muted);">
+                    {{ source.status }}
+                  </span>
+                }
+                @if (source.property_type) {
+                  <span class="text-xs px-1.5 py-0.5 rounded-lg"
+                        style="border:1px solid var(--border);color:var(--text-muted);">
+                    {{ source.property_type }}
+                  </span>
+                }
+              </div>
+            </div>
+          </button>
+        }
+      </div>
+    }
+
+    <div class="text-xs px-1" style="color:var(--text-muted);">{{ message.time }}</div>
+  </div>
+</div>

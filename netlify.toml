@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist/aqari/browser"
+
+[[redirects]]
+  from = "/api/*"
+  to = "http://13.206.122.104:8000/:splat"
+  status = 200
+  force = true

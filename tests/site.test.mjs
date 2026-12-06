@@ -47,6 +47,31 @@ test('netlify.toml has the SPA fallback and no /api proxy', async () => {
   assert.doesNotMatch(toml, /\/api/)
 })
 
+test('app-only paths redirect to app.propsell.si before the SPA fallback', async () => {
+  const toml = await read(new URL('../netlify.toml', import.meta.url))
+  const appPaths = [
+    '/login',
+    '/signup',
+    '/loading',
+    '/connect',
+    '/settings',
+    '/analytics',
+    '/chat',
+    '/chat/*',
+    '/notifications',
+    '/notifications/*',
+  ]
+  for (const path of appPaths) {
+    assert.equal(toml.includes(`from = "${path}"`), true, `${path} redirect missing`)
+  }
+  assert.match(toml, /to = "https:\/\/app\.propsell\.si\/chat\/:splat"/)
+  assert.match(toml, /to = "https:\/\/app\.propsell\.si\/notifications\/:splat"/)
+  assert.ok(
+    toml.indexOf('from = "/login"') < toml.indexOf('from = "/*"'),
+    'app redirects must come before the SPA fallback',
+  )
+})
+
 test('no Angular prototype files remain', async () => {
   assert.equal(await exists(new URL('../angular.json', import.meta.url)), false)
   assert.equal(await exists(new URL('../tailwind.config.js', import.meta.url)), false)

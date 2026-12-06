@@ -12,6 +12,7 @@ Vite + React 19 + TypeScript + Tailwind v4.
 - `npm run dev` — Vite on port **5174**
 - `npm run build` — `tsc -b && vite build` (also the typecheck)
 - `npm run lint` — `oxlint`
+- `npm test` — `node --test tests/` (static route/redirect checks)
 - `npm run preview`
 
 ## Pages
@@ -33,6 +34,13 @@ Netlify builds this repo and serves it on **propsell.si** (apex). The app is a
 different Netlify site serving `app.propsell.si` from the backend repo's
 `frontend/`. `netlify.toml` has the build command, `dist` publish directory and
 the SPA fallback.
+
+Old apex app links still work: `/login`, `/signup`, `/loading`, `/connect`,
+`/settings`, `/analytics`, `/chat*` and `/notifications*` 301 to
+`app.propsell.si` with the path and query intact.
+
+`.github/workflows/ci.yml` runs `npm ci`, build, lint and `npm test` on pull
+requests and pushes to `main`.
 
 ## Conventions
 

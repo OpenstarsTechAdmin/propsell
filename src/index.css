@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --animate-fade-in: fade-in 0.35s ease-in-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  --color-brand-50: #eef6fc;
+  --color-brand-100: #d7e9f8;
+  --color-brand-200: #b3d3f0;
+  --color-brand-300: #83b6e5;
+  --color-brand-400: #4f93d6;
+  --color-brand-500: #2a74c0;
+  --color-brand-600: #0b5cab;
+  --color-brand-700: #0a4b8c;
+  --color-brand-800: #0b3e73;
+  --color-brand-900: #0d3460;
+
+  --color-night-950: #1a1a1a;
+  --color-night-900: #232323;
+  --color-night-800: #2d2d2d;
+  --color-night-700: #3a3a3a;
+  --color-night-600: #4a4a4a;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: var(--color-night-950);
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade the page content in; the shared top bar stays put. */
+#root > div > :not(header) {
+  animation: page-fade 220ms ease-out;
+}
+
+/* Only painted during a theme swap, so colours ease instead of snapping. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    fill 200ms ease,
+    stroke 200ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root > div > :not(header) {
+    animation: none;
+  }
+
+  .animate-fade-in {
+    animation: none !important;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
+}
+
+/* Compact the auth card on short windows so the page stays centred without scrolling. */
+@media (max-height: 880px) {
+  .auth-header {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .auth-main-inner {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .auth-card {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .auth-title {
+    margin-top: 0.375rem;
+    font-size: 1.35rem;
+    line-height: 1.8rem;
+  }
+
+  .auth-tabs {
+    margin-top: 0.625rem;
+  }
+
+  .auth-tabs > button {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+
+  .auth-google {
+    margin-top: 0.625rem;
+    height: 2.5rem;
+  }
+
+  .auth-divider {
+    margin-top: 0.625rem;
+  }
+
+  .auth-form {
+    margin-top: 0.625rem;
+  }
+
+  .auth-form > * + * {
+    margin-top: 0.625rem;
+  }
+
+  .auth-input {
+    height: 2.5rem;
+  }
+
+  .auth-submit {
+    margin-top: 0.25rem;
+    height: 2.625rem;
+  }
+
+  .auth-signup {
+    margin-top: 0.625rem;
+    padding-top: 0.625rem;
+  }
+
+  .auth-footer {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(148 163 184 / 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}

@@ -1,27 +1,50 @@
-# Aqari
+# PropSell website
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.9.
+The public marketing site for [PropSell](https://propsell.si): home, privacy policy,
+terms of service and contact. The app itself lives on a separate deployment at
+**https://app.propsell.si**; this repo only links to it.
 
-## Development server
+Vite + React 19 + TypeScript + Tailwind v4.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Commands
 
-## Code scaffolding
+- `npm install`
+- `npm run dev` — Vite on port **5174**
+- `npm run build` — `tsc -b && vite build` (also the typecheck)
+- `npm run lint` — `oxlint`
+- `npm test` — `node --test tests/` (static route/redirect checks)
+- `npm run preview`
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Pages
 
-## Build
+| Route | File |
+|---|---|
+| `/` | `src/pages/Landing.tsx` |
+| `/privacy` | `src/pages/Legal.tsx` (`Privacy`) |
+| `/terms` | `src/pages/Legal.tsx` (`Terms`) |
+| `/contact` | `src/pages/Contact.tsx` |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Sign-in and create-account links point at `VITE_APP_URL` (default
+`https://app.propsell.si`). Set it in `.env` for local testing; `.env.example`
+documents it.
 
-## Running unit tests
+## Deploy
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Netlify builds this repo and serves it on **propsell.si** (apex). The app is a
+different Netlify site serving `app.propsell.si` from the backend repo's
+`frontend/`. `netlify.toml` has the build command, `dist` publish directory and
+the SPA fallback.
 
-## Running end-to-end tests
+Old apex app links still work: `/login`, `/signup`, `/loading`, `/connect`,
+`/settings`, `/analytics`, `/chat*` and `/notifications*` 301 to
+`app.propsell.si` with the path and query intact.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+`.github/workflows/ci.yml` runs `npm ci`, build, lint and `npm test` on pull
+requests and pushes to `main`.
 
-## Further help
+## Conventions
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Tailwind v4 is configured in `src/index.css` via `@theme` (palette `brand-*`,
+  `night-*`, Poppins). Do **not** add a `tailwind.config.js`.
+- The logo assets are `public/logo-full.svg` and `public/logo-mark.svg`.
+- Copy and contact details live in the page components; there is no CMS.

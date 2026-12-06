@@ -1,9 +1,67 @@
+# Netlify config for the PropSell marketing website (propsell.si).
+# The app is a separate deployment on app.propsell.si.
+
 [build]
   command = "npm run build"
-  publish = "dist/aqari/browser"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# App-only paths: old propsell.si links (bookmarks, OAuth return, notifications)
+# keep working and land on the app, with the path and query intact.
+[[redirects]]
+  from = "/login"
+  to = "https://app.propsell.si/login"
+  status = 301
 
 [[redirects]]
-  from = "/api/*"
-  to = "http://13.206.122.104:8000/:splat"
+  from = "/signup"
+  to = "https://app.propsell.si/signup"
+  status = 301
+
+[[redirects]]
+  from = "/loading"
+  to = "https://app.propsell.si/loading"
+  status = 301
+
+[[redirects]]
+  from = "/connect"
+  to = "https://app.propsell.si/connect"
+  status = 301
+
+[[redirects]]
+  from = "/settings"
+  to = "https://app.propsell.si/settings"
+  status = 301
+
+[[redirects]]
+  from = "/analytics"
+  to = "https://app.propsell.si/analytics"
+  status = 301
+
+[[redirects]]
+  from = "/chat"
+  to = "https://app.propsell.si/chat"
+  status = 301
+
+[[redirects]]
+  from = "/chat/*"
+  to = "https://app.propsell.si/chat/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/notifications"
+  to = "https://app.propsell.si/notifications"
+  status = 301
+
+[[redirects]]
+  from = "/notifications/*"
+  to = "https://app.propsell.si/notifications/:splat"
+  status = 301
+
+# SPA fallback so /privacy, /terms and /contact resolve to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
   status = 200
-  force = true

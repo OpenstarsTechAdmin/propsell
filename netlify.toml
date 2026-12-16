@@ -60,7 +60,13 @@
   to = "https://app.propsell.si/notifications/:splat"
   status = 301
 
-# SPA fallback so /privacy, /terms and /contact resolve to index.html.
+# The old contact page is now part of Support.
+[[redirects]]
+  from = "/contact"
+  to = "/support"
+  status = 301
+
+# SPA fallback so /product, /pricing, /privacy and the other pages resolve to index.html.
 [[redirects]]
   from = "/*"
   to = "/index.html"

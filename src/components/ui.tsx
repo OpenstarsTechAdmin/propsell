@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react'
 
 export const btn =
-  'inline-flex items-center justify-center gap-2 rounded-md bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700'
+  'inline-flex items-center justify-center gap-2 rounded-md bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 hover:shadow-[0_10px_24px_-10px_rgba(0,74,173,0.6)] motion-safe:hover:-translate-y-0.5'
 export const btnOutline =
-  'inline-flex items-center justify-center gap-2 rounded-md border border-brand-600 px-5 py-3 text-sm font-semibold text-brand-600 hover:bg-brand-50'
+  'inline-flex items-center justify-center gap-2 rounded-md border border-brand-600 px-5 py-3 text-sm font-semibold text-brand-600 hover:bg-brand-50 motion-safe:hover:-translate-y-0.5'
+
+/** Hover lift for cards. */
+export const lift =
+  'transition-[translate,box-shadow,border-color] duration-200 hover:border-brand-600 hover:shadow-[0_16px_32px_-18px_rgba(0,74,173,0.45)] motion-safe:hover:-translate-y-1'
 
 /** A blue word or phrase inside a headline. */
 export function Hl({ children }: { children: ReactNode }) {
@@ -26,7 +30,9 @@ export function Section({
   }[tone]
   return (
     <section className={bg}>
-      <div className={`mx-auto max-w-6xl px-5 py-16 lg:py-24 ${className}`}>{children}</div>
+      <div data-reveal className={`mx-auto max-w-6xl px-5 py-16 lg:py-24 ${className}`}>
+        {children}
+      </div>
     </section>
   )
 }
@@ -54,7 +60,7 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
+      <div data-reveal className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
         <h1 className="max-w-4xl text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
           {title}
         </h1>
@@ -67,7 +73,7 @@ export function PageHero({
 
 export function Card({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <div className="rounded-md border border-slate-200 bg-white p-6">
+    <div className={`rounded-md border border-slate-200 bg-white p-6 ${lift}`}>
       <h3 className="text-lg font-semibold">{title}</h3>
       <div className="mt-2 text-[15px] leading-7 text-slate-700">{children}</div>
     </div>

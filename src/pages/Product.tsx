@@ -69,7 +69,7 @@ function Demo() {
         {found.slice(0, step).map((m) => (
           <div key={m.text} className="mt-4 animate-fade-in">
             <p className="text-sm text-slate-400">{m.kind} found</p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div data-stagger className="mt-2 flex flex-wrap gap-2">
               {m.chips.map((c) => (
                 <span key={c} className="rounded-md bg-white/10 px-3 py-1 text-sm">{c}</span>
               ))}
@@ -103,7 +103,7 @@ export default function Product() {
 
       <Section tone="gray">
         <H2>From a messy group to a clean match.</H2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div data-stagger className="mt-10 grid gap-4 md:grid-cols-3">
           <Card title="1 · Connect WhatsApp">
             Scan a QR code in the web application to link your WhatsApp account, then pick the
             property groups. Propsell only reads; it never posts in your groups.
@@ -130,7 +130,7 @@ export default function Product() {
             Create account
           </a>
         </div>
-        <div className="space-y-3 self-center">
+        <div data-stagger className="space-y-3 self-center">
           {['Which 2 BHK leads came in today?', 'Wakad mein 1 crore ke andar kaunse flats hain?', 'Show buyers for my Baner listing'].map((q) => (
             <p key={q} className="ml-auto w-fit max-w-[90%] rounded-md bg-brand-600 px-4 py-2.5 text-white">
               {q}

@@ -6,7 +6,7 @@
   input,
   select,
   textarea {
-    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-property: color, background-color, border-color, box-shadow, opacity, translate;
     transition-duration: 150ms;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -73,7 +73,52 @@ body {
   animation: page-fade 220ms ease-out;
 }
 
+/* Scroll reveal: Layout adds .in when a [data-reveal] block enters the viewport.
+   Children of [data-stagger] follow one after another. `backwards` fill only, so
+   hover translate on cards still works once the entrance ends. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+[data-reveal]:not(.in),
+[data-reveal]:not(.in) [data-stagger] > * {
+  opacity: 0;
+}
+
+[data-reveal].in {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+[data-reveal].in [data-stagger] > * {
+  animation: rise 550ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: 200ms;
+}
+[data-reveal].in [data-stagger] > :nth-child(2) { animation-delay: 290ms; }
+[data-reveal].in [data-stagger] > :nth-child(3) { animation-delay: 380ms; }
+[data-reveal].in [data-stagger] > :nth-child(4) { animation-delay: 470ms; }
+[data-reveal].in [data-stagger] > :nth-child(5) { animation-delay: 560ms; }
+[data-reveal].in [data-stagger] > :nth-child(6) { animation-delay: 650ms; }
+[data-reveal].in [data-stagger] > :nth-child(7) { animation-delay: 740ms; }
+[data-reveal].in [data-stagger] > :nth-child(n + 8) { animation-delay: 830ms; }
+
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal]:not(.in),
+  [data-reveal]:not(.in) [data-stagger] > * {
+    opacity: 1;
+  }
+
+  [data-reveal].in,
+  [data-reveal].in [data-stagger] > * {
+    animation: none;
+  }
+
   #root > div > :not(header) {
     animation: none;
   }

@@ -20,8 +20,15 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const links = (items: typeof LEFT | typeof RIGHT) =>
     items.map(([to, label]) => (
@@ -31,7 +38,9 @@ function Header() {
     ))
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <header
+      className={`sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)]' : ''}`}
+    >
       <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-5 py-4">
         <nav className="hidden items-center gap-7 text-sm font-medium md:flex">{links(LEFT)}</nav>
         <Link to="/" aria-label="Propsell home" className="col-start-1 md:col-start-2">
@@ -128,10 +137,26 @@ export default function Layout() {
     if (!hash) window.scrollTo(0, 0)
   }, [pathname, hash])
 
+  // Reveal each [data-reveal] block as it scrolls into view (CSS in index.css).
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in')
+            io.unobserve(e.target)
+          }
+        }),
+      { rootMargin: '0px 0px -60px 0px' },
+    )
+    document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [pathname])
+
   return (
     <div className="flex min-h-full flex-col bg-white text-black">
       <Header />
-      <main className="flex-1">
+      <main key={pathname} className="flex-1">
         <Outlet />
       </main>
       <Footer />

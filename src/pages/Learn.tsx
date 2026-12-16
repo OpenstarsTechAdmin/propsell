@@ -1,4 +1,4 @@
-import { Card, CtaBand, H2, Hl, PageHero, Section } from '../components/ui'
+import { Card, CtaBand, H2, Hl, PageHero, Section, lift } from '../components/ui'
 import { APP_URL } from '../lib/app'
 
 const STEPS = [
@@ -18,9 +18,9 @@ export default function Learn() {
 
       <Section tone="gray">
         <H2>Four steps</H2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <ol data-stagger className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([title, text], i) => (
-            <li key={title} className="rounded-md border border-slate-200 bg-white p-6">
+            <li key={title} className={`rounded-md border border-slate-200 bg-white p-6 ${lift}`}>
               <span className="text-3xl font-bold text-brand-600">{i + 1}</span>
               <h3 className="mt-2 text-lg font-semibold">{title}</h3>
               <p className="mt-2 text-[15px] leading-7 text-slate-700">{text}</p>
@@ -31,7 +31,7 @@ export default function Learn() {
 
       <Section>
         <H2>Guides</H2>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div data-stagger className="mt-10 grid gap-4 md:grid-cols-2">
           <Card title="Reading a lead or a listing">
             Each record shows the requirement or the property, budget or price, locality and size,
             with the original WhatsApp message beside it.

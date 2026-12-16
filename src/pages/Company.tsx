@@ -1,4 +1,4 @@
-import { H2, Hl, Lead, PageHero, Section, btnOutline } from '../components/ui'
+import { H2, Hl, Lead, PageHero, Section, btnOutline, lift } from '../components/ui'
 import { OPENSTARS_URL } from '../lib/app'
 
 const STAGES = [
@@ -34,11 +34,11 @@ export default function Company() {
           The vision is AI that does the work instead of only assisting. It grows in three stages,
           and a broker moves to the next only when the one before has earned trust.
         </Lead>
-        <ol className="mt-10 grid items-end gap-4 md:grid-cols-3">
+        <ol data-stagger className="mt-10 grid items-end gap-4 md:grid-cols-3">
           {STAGES.map(([title, text], i) => (
             <li
               key={title}
-              className={`rounded-md border p-6 ${i === 2 ? 'border-brand-600 bg-brand-600 text-white md:pb-24' : 'border-slate-200'} ${i === 1 ? 'md:pb-14' : ''}`}
+              className={`rounded-md border p-6 ${lift} ${i === 2 ? 'border-brand-600 bg-brand-600 text-white md:pb-24' : 'border-slate-200'} ${i === 1 ? 'md:pb-14' : ''}`}
             >
               <h3 className="text-lg font-semibold">{title}</h3>
               <p className={`mt-2 text-[15px] leading-7 ${i === 2 ? 'text-white' : 'text-slate-700'}`}>{text}</p>

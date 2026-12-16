@@ -3,7 +3,7 @@ import { APP_URL } from '../lib/app'
 
 function Points({ items }: { items: string[] }) {
   return (
-    <ul className="mt-6 space-y-2 text-[15px] text-slate-700">
+    <ul data-stagger className="mt-6 space-y-2 text-[15px] text-slate-700">
       {items.map((i) => (
         <li key={i} className="flex gap-3">
           <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
@@ -25,7 +25,7 @@ export default function Platform() {
       <Section tone="gray" className="grid items-center gap-12 lg:grid-cols-2">
         <div className="rounded-md border-[6px] border-black bg-white p-5" aria-hidden="true">
           <div className="h-3 w-1/3 rounded bg-brand-600" />
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div data-stagger className="mt-4 grid grid-cols-3 gap-3">
             {['Leads', 'Listings', 'Matches'].map((l) => (
               <div key={l} className="rounded border border-slate-200 p-3 text-sm font-medium">
                 {l}

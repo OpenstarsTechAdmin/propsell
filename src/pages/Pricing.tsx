@@ -24,7 +24,7 @@ export default function Pricing() {
         </div>
         <div className="rounded-md border border-slate-200 bg-white p-6">
           <h3 className="text-lg font-semibold">Included today</h3>
-          <ul className="mt-4 space-y-3 text-[15px] text-slate-700">
+          <ul data-stagger className="mt-4 space-y-3 text-[15px] text-slate-700">
             {[
               'WhatsApp group reading for the groups you choose',
               'Leads and listings extracted from messages',

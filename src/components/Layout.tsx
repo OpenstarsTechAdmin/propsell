@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import PropsellLogo from './PropsellLogo'
-import { APP_URL, CONTACT_EMAIL } from '../lib/app'
+import { APP_URL, CONTACT_EMAIL, LINKEDIN_URL } from '../lib/app'
 
 const LEFT = [
   ['/product', 'Product'],
@@ -101,7 +101,13 @@ function Footer() {
           <a href={deletion} className="hover:underline">Data Deletion Request</a>
           <Link to="/support" className="hover:underline">Contact Support</Link>
         </nav>
-        {/* shortcut: store badges and LinkedIn/Instagram links are left out until the apps are published and the URLs exist. */}
+        {/* shortcut: store badges and Instagram are left out until the apps are published and the URL exists. */}
+        <p className="mt-5">
+          Follow us on{' '}
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="text-white underline underline-offset-2">
+            LinkedIn
+          </a>
+        </p>
         <p className="mt-8 border-t border-white/15 pt-6">
           Propsell is a product of Openstars Private Limited, Suman Business Park, Pune,
           Maharashtra, India.

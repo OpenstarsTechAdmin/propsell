@@ -7,3 +7,5 @@ export const CONTACT_EMAIL = 'tech@openstars.in'
 
 /** Openstars company site, linked from the Company page. */
 export const OPENSTARS_URL = 'https://openstars.in/'
+
+export const LINKEDIN_URL = 'https://www.linkedin.com/showcase/propsellsi/home/'

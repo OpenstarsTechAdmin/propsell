@@ -30,8 +30,13 @@ function Demo() {
           {shown ? 'Done' : 'Show what Propsell reads'}
         </button>
       </div>
-      <div className="rounded-md bg-black p-6 text-white" aria-live="polite">
+      <div className="flex flex-col rounded-md bg-black p-6 text-white" aria-live="polite">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Propsell reads</p>
+        {!shown && (
+          <p className="m-auto max-w-xs py-10 text-center text-slate-400">
+            The lead, the listing and the match from these four messages will appear here.
+          </p>
+        )}
         {shown && (
           <div className="animate-fade-in">
             {SAMPLE.filter((m) => m.kind).map((m) => (

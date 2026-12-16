@@ -1,81 +1,29 @@
-import { useEffect, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-
-import PropsellLogo from '../components/PropsellLogo'
-import { APP_URL } from '../lib/app'
+import type { ReactNode } from 'react'
+import { CONTACT_EMAIL } from '../lib/app'
 
 const UPDATED = '3 November 2026'
-const CONTACT = 'tech@openstars.in'
+const CONTACT = CONTACT_EMAIL
 
 function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
-  useEffect(() => {
-    document.title = `${title} · PropSell`
-  }, [title])
-
   return (
-    <div className="min-h-full bg-white text-slate-800 dark:bg-night-950 dark:text-slate-200">
-      <header className="border-b border-slate-200/70 bg-white/90 backdrop-blur dark:border-night-800 dark:bg-night-950/90">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3.5">
-          <Link to="/" aria-label="PropSell home">
-            <PropsellLogo />
-          </Link>
-          <div className="flex items-center gap-4 text-xs font-medium text-slate-600 dark:text-slate-300">
-            <Link to="/" className="hover:text-brand-700 dark:hover:text-brand-300">
-              Home
-            </Link>
-            <a
-              href={`${APP_URL}/login`}
-              className="hover:text-brand-700 dark:hover:text-brand-300"
-            >
-              Sign in
-            </a>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-5 py-10">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {title}
-        </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          Last updated: {UPDATED}
-        </p>
-        <div className="mt-8 space-y-7">{children}</div>
-        <p className="mt-10 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-600 dark:border-night-800 dark:bg-night-900 dark:text-slate-400">
-          Questions about this page? Email{' '}
-          <a
-            href={`mailto:${CONTACT}`}
-            className="font-medium text-brand-600 hover:underline dark:text-brand-300"
-          >
-            {CONTACT}
-          </a>
-          .
-        </p>
-      </main>
-
-      <footer className="border-t border-slate-200/70 dark:border-night-800">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-[11px] text-slate-500 dark:text-slate-400">
-          <span>© 2026 OpenStars Pvt Ltd.</span>
-          <div className="flex items-center gap-5">
-            <Link to="/contact" className="hover:text-slate-700 dark:hover:text-slate-200">
-              Contact
-            </Link>
-            <Link to="/privacy" className="hover:text-slate-700 dark:hover:text-slate-200">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-slate-700 dark:hover:text-slate-200">
-              Terms of Service
-            </Link>
-          </div>
-        </div>
-      </footer>
+    <div className="mx-auto max-w-3xl px-5 py-12">
+      <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+      <p className="mt-1 text-xs text-slate-500">Last updated: {UPDATED}</p>
+      <div className="mt-8 space-y-7">{children}</div>
+      <p className="mt-10 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-600">
+        Questions about this page? Email{' '}
+        <a href={`mailto:${CONTACT}`} className="font-medium text-brand-600 hover:underline">
+          {CONTACT}
+        </a>
+        .
+      </p>
     </div>
   )
 }
 
 function H2({ children }: { children: ReactNode }) {
   return (
-    <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+    <h2 className="text-base font-semibold text-slate-900">
       {children}
     </h2>
   )
@@ -83,13 +31,13 @@ function H2({ children }: { children: ReactNode }) {
 
 function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{children}</p>
+    <p className="mt-2 text-sm leading-6 text-slate-600">{children}</p>
   )
 }
 
 function List({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-600 dark:text-slate-400">
+    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-600">
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}
@@ -103,11 +51,11 @@ export function Privacy() {
       <section>
         <H2>Who we are</H2>
         <P>
-          PropSell is a workspace for real-estate brokers. It reads the WhatsApp
+          Propsell is a workspace for real-estate brokers. It reads the WhatsApp
           groups a broker already works in, extracts buyer requirements and property
           listings, and helps the broker match and share them. This policy explains
           what we collect, why we collect it, and the choices you have. It applies to
-          the PropSell web app and the WhatsApp listener that connects to it.
+          the Propsell web app and the WhatsApp listener that connects to it.
         </P>
       </section>
 
@@ -165,13 +113,13 @@ export function Privacy() {
       <section>
         <H2>Google user data</H2>
         <P>
-          PropSell&apos;s use and transfer to any other app of information received
+          Propsell&apos;s use and transfer to any other app of information received
           from Google APIs will adhere to the{' '}
           <a
             href="https://developers.google.com/terms/api-services-user-data-policy"
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-brand-600 hover:underline dark:text-brand-300"
+            className="font-medium text-brand-600 hover:underline"
           >
             Google API Services User Data Policy
           </a>
@@ -186,8 +134,8 @@ export function Privacy() {
         <List
           items={[
             'Service providers that host the app, deliver email, run AI extraction and support Google Sign-In. They may process data only on our instructions.',
-            'Legal requests or obligations, or to protect the rights and safety of PropSell, our users or others.',
-            'A business transfer, if PropSell is merged or acquired, subject to this policy.',
+            'Legal requests or obligations, or to protect the rights and safety of Propsell, our users or others.',
+            'A business transfer, if Propsell is merged or acquired, subject to this policy.',
           ]}
         />
         <P>
@@ -201,8 +149,8 @@ export function Privacy() {
         <P>
           You link WhatsApp by scanning a QR code with your own account, using
           WhatsApp&apos;s device-linking feature. The connection is read-only:
-          PropSell never sends messages on your behalf. You can unlink at any time from
-          WhatsApp&apos;s linked devices or from PropSell Settings. PropSell is not
+          Propsell never sends messages on your behalf. You can unlink at any time from
+          WhatsApp&apos;s linked devices or from Propsell Settings. Propsell is not
           affiliated with, endorsed by or sponsored by WhatsApp LLC or Meta Platforms,
           Inc.
         </P>
@@ -241,7 +189,7 @@ export function Privacy() {
 
       <section>
         <H2>Children</H2>
-        <P>PropSell is a business tool and is not intended for anyone under 18.</P>
+        <P>Propsell is a business tool and is not intended for anyone under 18.</P>
       </section>
 
       <section>
@@ -261,8 +209,8 @@ export function Terms() {
       <section>
         <H2>Agreement</H2>
         <P>
-          These terms govern your use of PropSell. By creating an account or using the
-          service, you agree to them. If you use PropSell for a business, you confirm
+          These terms govern your use of Propsell. By creating an account or using the
+          service, you agree to them. If you use Propsell for a business, you confirm
           that you are authorised to accept these terms for that business.
         </P>
       </section>
@@ -270,7 +218,7 @@ export function Terms() {
       <section>
         <H2>The service</H2>
         <P>
-          PropSell helps real-estate brokers capture messages from WhatsApp groups they
+          Propsell helps real-estate brokers capture messages from WhatsApp groups they
           choose, extract leads and listings with AI, match them, and prepare outreach
           messages. Features may change, improve or be withdrawn over time.
         </P>
@@ -293,7 +241,7 @@ export function Terms() {
           items={[
             'Only connect accounts and groups you own or are authorised to access.',
             'You are responsible for having a lawful basis to process the messages and phone numbers of the people in those groups.',
-            'Use the connection in line with WhatsApp’s and Meta’s terms. PropSell is not affiliated with WhatsApp LLC or Meta Platforms, Inc.',
+            'Use the connection in line with WhatsApp’s and Meta’s terms. Propsell is not affiliated with WhatsApp LLC or Meta Platforms, Inc.',
             'The connection is read-only and can be removed at any time.',
             'We may suspend a connection that appears to be used for spam, bulk unsolicited messaging or other abuse.',
           ]}
@@ -304,7 +252,7 @@ export function Terms() {
         <H2>Acceptable use</H2>
         <List
           items={[
-            'Do not use PropSell to send spam, unsolicited bulk messages, or anything unlawful, misleading or infringing.',
+            'Do not use Propsell to send spam, unsolicited bulk messages, or anything unlawful, misleading or infringing.',
             'Do not attempt to access another broker’s data, probe the service, or bypass rate limits and authentication.',
             'Do not reverse engineer, resell or copy the service without our written permission.',
           ]}
@@ -314,7 +262,7 @@ export function Terms() {
       <section>
         <H2>Your content</H2>
         <P>
-          You keep ownership of the content you bring to PropSell, including your notes
+          You keep ownership of the content you bring to Propsell, including your notes
           and the messages you capture. You grant us a limited licence to host,
           process, display and back up that content solely to operate the service for
           you. You are responsible for the content and for the consents it requires.
@@ -334,7 +282,7 @@ export function Terms() {
       <section>
         <H2>Third-party services</H2>
         <P>
-          PropSell relies on services such as Google Sign-In, OpenAI and WhatsApp. Your
+          Propsell relies on services such as Google Sign-In, OpenAI and WhatsApp. Your
           use of those services is also governed by their terms, and we are not
           responsible for their availability or content.
         </P>
@@ -343,7 +291,7 @@ export function Terms() {
       <section>
         <H2>Availability and changes</H2>
         <P>
-          We work to keep PropSell available, but the service is provided on an
+          We work to keep Propsell available, but the service is provided on an
           &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. We may modify,
           suspend or discontinue parts of the service, and we will give reasonable
           notice of material changes where we can.
@@ -353,7 +301,7 @@ export function Terms() {
       <section>
         <H2>Termination</H2>
         <P>
-          You can stop using PropSell at any time. We may suspend or terminate access
+          You can stop using Propsell at any time. We may suspend or terminate access
           if these terms are violated, if required by law, or to protect the service
           and its users. Data is handled after termination as described in the Privacy
           Policy.
@@ -363,7 +311,7 @@ export function Terms() {
       <section>
         <H2>Disclaimers and liability</H2>
         <P>
-          PropSell is not a party to any transaction between you and your clients and
+          Propsell is not a party to any transaction between you and your clients and
           does not provide legal, financial or valuation advice. To the maximum extent
           permitted by law, we exclude implied warranties and are not liable for
           indirect or consequential loss, lost profits, or loss of data arising from

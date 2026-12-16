@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Card, CtaBand, H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
 import { APP_URL } from '../lib/app'
@@ -10,45 +10,74 @@ const SAMPLE = [
   { text: 'Anyone with flats in Baner?', kind: null, chips: [] },
 ]
 
+// Lead, then listing, then match: one reveal per step.
+const STEP_MS = 900
+
 function Demo() {
-  const [shown, setShown] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const [step, setStep] = useState(0)
+  const [run, setRun] = useState(0)
+
+  // Start once when the demo scrolls into view; "Play again" bumps `run`.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setRun((r) => r || 1)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.4 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!run) return
+    setStep(0)
+    const timers = [1, 2, 3].map((n) => setTimeout(() => setStep(n), n * STEP_MS))
+    return () => timers.forEach(clearTimeout)
+  }, [run])
+
+  const found = SAMPLE.filter((m) => m.kind)
+  const lit = (m: (typeof SAMPLE)[number]) => m.kind && found.indexOf(m) < step
+
   return (
-    <div className="mt-12 grid gap-6 rounded-md border border-slate-200 bg-slate-50 p-6 lg:grid-cols-2">
+    <div ref={ref} className="mt-12 grid gap-6 rounded-md border border-slate-200 bg-slate-50 p-6 lg:grid-cols-2">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Group messages</p>
         <ul className="mt-4 space-y-3">
           {SAMPLE.map((m) => (
             <li
               key={m.text}
-              className={`rounded-md border bg-white px-4 py-3 text-[15px] ${shown && m.kind ? 'border-brand-600' : 'border-slate-200'}`}
+              className={`rounded-md border bg-white px-4 py-3 text-[15px] ${lit(m) ? 'border-brand-600' : 'border-slate-200'}`}
             >
               {m.text}
             </li>
           ))}
         </ul>
-        <button type="button" className={`${btn} mt-5`} onClick={() => setShown(true)} disabled={shown}>
-          {shown ? 'Done' : 'Show what Propsell reads'}
+        <button type="button" className={`${btn} mt-5`} onClick={() => setRun((r) => r + 1)} disabled={run > 0 && step < 3}>
+          Play again
         </button>
       </div>
       <div className="flex flex-col rounded-md bg-black p-6 text-white" aria-live="polite">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Propsell reads</p>
-        {!shown && (
-          <p className="m-auto max-w-xs py-10 text-center text-slate-400">
-            The lead, the listing and the match from these four messages will appear here.
-          </p>
-        )}
-        {shown && (
+        {step === 0 && <p className="m-auto py-10 text-center text-slate-400">Reading the messages…</p>}
+        {found.slice(0, step).map((m) => (
+          <div key={m.text} className="mt-4 animate-fade-in">
+            <p className="text-sm text-slate-400">{m.kind} found</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {m.chips.map((c) => (
+                <span key={c} className="rounded-md bg-white/10 px-3 py-1 text-sm">{c}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+        {step >= 3 && (
           <div className="animate-fade-in">
-            {SAMPLE.filter((m) => m.kind).map((m) => (
-              <div key={m.text} className="mt-4">
-                <p className="text-sm text-slate-400">{m.kind} found</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {m.chips.map((c) => (
-                    <span key={c} className="rounded-md bg-white/10 px-3 py-1 text-sm">{c}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
             <p className="mt-4 text-sm text-slate-400">Greetings and questions with no details are left out.</p>
             <div className="mt-5 rounded-md bg-brand-600 p-4">
               <p className="font-semibold">Match found</p>

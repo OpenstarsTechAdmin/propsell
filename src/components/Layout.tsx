@@ -103,7 +103,7 @@ function Footer() {
         </nav>
         {/* shortcut: store badges and LinkedIn/Instagram links are left out until the apps are published and the URLs exist. */}
         <p className="mt-8 border-t border-white/15 pt-6">
-          Propsell is a product of Openstars Private Limited, Suma Business Park, Pune,
+          Propsell is a product of Openstars Private Limited, Suman Business Park, Pune,
           Maharashtra, India.
         </p>
         <p>© 2026 Openstars Private Limited</p>

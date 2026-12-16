@@ -113,8 +113,8 @@ function Footer() {
           </a>
         </p>
         <p className="mt-8 border-t border-white/15 pt-6">
-          Propsell is a product of Openstars Private Limited, Suman Business Park, Pune,
-          Maharashtra, India.
+          Propsell is a product of Openstars Private Limited, Office No. 101, First Floor,
+          Innov8, Suman Business Park, Kalyani Nagar, Pune, Maharashtra 411014, India.
         </p>
         <p>© 2026 Openstars Private Limited</p>
       </div>

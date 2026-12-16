@@ -1,14 +1,8 @@
 import { Link } from 'react-router-dom'
 
+import { LiveExtraction } from '../components/AiDemo'
 import { Card, H2, Hl, Lead, Section, btn, btnOutline } from '../components/ui'
 import { APP_URL } from '../lib/app'
-
-const MESSAGES = [
-  ['Buyers group', 'Need 2 BHK Wakad, ready possession, under 85L'],
-  ['Baner brokers', 'Anyone with flats in Baner?'],
-  ['Pune resale', 'Good morning all'],
-  ['Listings group', 'Ready 2 BHK Wakad, 82L, available now'],
-]
 
 const GROUPS = [
   'Wakad Buyers',
@@ -40,17 +34,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="rounded-md border border-slate-200 bg-slate-50 p-5" aria-label="Example group messages">
-            <ul data-stagger className="space-y-3">
-              {MESSAGES.map(([group, text]) => (
-                <li key={text} className="rounded-md border border-slate-200 bg-white px-4 py-3">
-                  <span className="block text-xs font-semibold text-brand-600">{group}</span>
-                  <span className="text-[15px]">{text}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm font-medium text-slate-600">…and 200 more messages</p>
-          </div>
+          <LiveExtraction />
         </div>
       </section>
 

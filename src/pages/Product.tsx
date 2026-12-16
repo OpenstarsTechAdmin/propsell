@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { RahaaChat } from '../components/AiDemo'
 import { Card, CtaBand, H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
 import { APP_URL } from '../lib/app'
 
@@ -130,13 +131,7 @@ export default function Product() {
             Create account
           </a>
         </div>
-        <div data-stagger className="space-y-3 self-center">
-          {['Which 2 BHK leads came in today?', 'Wakad mein 1 crore ke andar kaunse flats hain?', 'Show buyers for my Baner listing'].map((q) => (
-            <p key={q} className="ml-auto w-fit max-w-[90%] rounded-md bg-brand-600 px-4 py-2.5 text-white">
-              {q}
-            </p>
-          ))}
-        </div>
+        <RahaaChat />
       </Section>
 
       <CtaBand signupUrl={`${APP_URL}/signup`} />

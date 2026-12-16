@@ -56,7 +56,9 @@ requests and pushes to `main`.
 - Tailwind v4 is configured in `src/index.css` via `@theme` (palette `brand-*` with
   `brand-600` = `#004aad`, the logo blue; Poppins). Do **not** add a `tailwind.config.js`.
 - Style: white background, black text, `#004aad` for buttons and highlighted headline
-  words. Plain and calm: no dark mode, emoji icons or decorative animation.
+  words. No dark mode or emoji icons. Motion is limited to scroll reveal (`data-reveal`,
+  `data-stagger`, observed in `Layout.tsx`, CSS in `index.css`), hover lift and the Product
+  demo, and all of it is off under `prefers-reduced-motion`.
 - Content must match the shipped app. Tokens, the pricing calculator, referrals,
   Semi-auto/Autonomous as features, store badges, social links and usage statistics are
   held back until they are real; the Company page names the three stages as the vision.

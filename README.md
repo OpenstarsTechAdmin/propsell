@@ -46,5 +46,5 @@ requests and pushes to `main`.
 
 - Tailwind v4 is configured in `src/index.css` via `@theme` (palette `brand-*`,
   `night-*`, Poppins). Do **not** add a `tailwind.config.js`.
-- The logo assets are `public/logo-full.svg` and `public/logo-mark.svg`.
+- The logo assets are `public/logo-full.png` (light), `public/logo-full-white.png` (dark mode), `public/logo-mark.png`, `public/favicon.png` and `public/apple-touch-icon.png`, trimmed and resized from the 6250 px brand PNGs (not committed). `PropsellLogo` swaps the light/dark logo with the `dark` class.
 - Copy and contact details live in the page components; there is no CMS.

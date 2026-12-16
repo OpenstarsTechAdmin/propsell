@@ -5,5 +5,5 @@ export const APP_URL = (
 
 export const CONTACT_EMAIL = 'tech@openstars.in'
 
-/** Openstars company site; the Company page hides its link while this is empty. */
-export const OPENSTARS_URL = ''
+/** Openstars company site, linked from the Company page. */
+export const OPENSTARS_URL = 'https://openstars.in/'

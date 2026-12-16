@@ -9,3 +9,4 @@ export const CONTACT_EMAIL = 'tech@openstars.in'
 export const OPENSTARS_URL = 'https://openstars.in/'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/showcase/propsellsi/home/'
+export const INSTAGRAM_URL = 'https://www.instagram.com/propsell.si/'

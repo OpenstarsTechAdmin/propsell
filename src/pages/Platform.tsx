@@ -1,4 +1,4 @@
-import { Eyebrow, H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
+import { H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
 import { APP_URL } from '../lib/app'
 
 function Points({ items }: { items: string[] }) {
@@ -18,8 +18,7 @@ export default function Platform() {
   return (
     <>
       <PageHero
-        eyebrow="Platform"
-        title={<>One Propsell. <Hl>Web and mobile.</Hl></>}
+        title={<>Propsell works on the <Hl>web and on mobile.</Hl></>}
         lead="Propsell begins on the web. The account is created, WhatsApp is connected, and then the mobile app is installed. The WhatsApp connection is made only in the web application, so it is always the first step."
       />
 
@@ -40,8 +39,7 @@ export default function Platform() {
           </div>
         </div>
         <div>
-          <Eyebrow>Web application</Eyebrow>
-          <H2>The full experience.</H2>
+          <H2>The web application</H2>
           <Lead>WhatsApp is connected and managed here, along with everything else in your account.</Lead>
           <Points
             items={[
@@ -53,16 +51,15 @@ export default function Platform() {
             ]}
           />
           <a href={`${APP_URL}/login`} className={`${btn} mt-8`}>
-            Open the web application →
+            Open the web application
           </a>
         </div>
       </Section>
 
       <Section className="grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <Eyebrow>Mobile application</Eyebrow>
-          <H2>Made for brokers on the move.</H2>
-          <Lead>Your records and Rahaa, in your pocket between site visits.</Lead>
+          <H2>The mobile app</H2>
+          <Lead>Your records and Rahaa on your phone, between site visits.</Lead>
           <Points
             items={[
               'A feed of new leads and listings',
@@ -86,8 +83,7 @@ export default function Platform() {
       </Section>
 
       <Section tone="black" className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Download</p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Android and iOS apps are coming soon.</h2>
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Android and iOS apps are coming soon.</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">
           Until then, everything works in the web application, on a computer or a phone browser.
         </p>

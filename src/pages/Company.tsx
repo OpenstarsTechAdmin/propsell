@@ -1,4 +1,4 @@
-import { Eyebrow, H2, Hl, Lead, PageHero, Section, btnOutline } from '../components/ui'
+import { H2, Hl, Lead, PageHero, Section, btnOutline } from '../components/ui'
 import { OPENSTARS_URL } from '../lib/app'
 
 const STAGES = [
@@ -11,13 +11,11 @@ export default function Company() {
   return (
     <>
       <PageHero
-        eyebrow="Company"
         title={<>Software for brokers who run on <Hl>WhatsApp.</Hl></>}
         lead="Propsell reads the groups brokers already use and keeps their deals in one place."
       />
 
       <Section tone="gray">
-        <Eyebrow>Parent company</Eyebrow>
         <H2>Openstars Private Limited.</H2>
         <Lead>
           Propsell is a product of Openstars Private Limited, a company in Pune building vertical
@@ -31,7 +29,6 @@ export default function Company() {
       </Section>
 
       <Section>
-        <Eyebrow>Vision</Eyebrow>
         <H2>A vertical AI company, where AI does the work.</H2>
         <Lead>
           The vision is AI that does the work instead of only assisting. It grows in three stages,

@@ -12,7 +12,7 @@ import Product from './pages/Product'
 import Support from './pages/Support'
 
 const TITLES: Record<string, string> = {
-  '/': 'Propsell – WhatsApp groups, turned into matched deals',
+  '/': 'Propsell · Turn WhatsApp groups into matched deals',
   '/product': 'Product · Propsell',
   '/learn': 'Learn · Propsell',
   '/platform': 'Platform · Propsell',

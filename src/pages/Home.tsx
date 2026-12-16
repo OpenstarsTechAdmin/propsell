@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-import { Card, Eyebrow, H2, Hl, Lead, Section, btn, btnOutline } from '../components/ui'
+import { Card, H2, Hl, Lead, Section, btn, btnOutline } from '../components/ui'
 import { APP_URL } from '../lib/app'
 
 const MESSAGES = [
@@ -27,14 +27,13 @@ export default function Home() {
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
           <div>
-            <Eyebrow>Property brokers in India</Eyebrow>
-            <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
+            <h1 className="text-balance text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
               Property brokers do not lose deals because they are slow. They lose them because
               their entire business sits inside <Hl>WhatsApp groups.</Hl>
             </h1>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/product" className={btn}>
-                See how Propsell works →
+                See how Propsell works
               </Link>
               <a href={`${APP_URL}/signup`} className={btnOutline}>
                 Create account
@@ -42,10 +41,7 @@ export default function Home() {
             </div>
           </div>
           <div className="rounded-md border border-slate-200 bg-slate-50 p-5" aria-label="Example group messages">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-              A broker’s morning
-            </p>
-            <ul className="mt-4 space-y-3">
+            <ul className="space-y-3">
               {MESSAGES.map(([group, text]) => (
                 <li key={text} className="rounded-md border border-slate-200 bg-white px-4 py-3">
                   <span className="block text-xs font-semibold text-brand-600">{group}</span>
@@ -60,7 +56,6 @@ export default function Home() {
 
       <Section tone="gray" className="grid gap-10 lg:grid-cols-2">
         <div>
-          <Eyebrow>Who this is about</Eyebrow>
           <H2>A broker with no office system.</H2>
           <Lead>
             A property broker in India works without an office system. Buyer requirements arrive
@@ -79,7 +74,6 @@ export default function Home() {
       </Section>
 
       <Section>
-        <Eyebrow>The problem</Eyebrow>
         <H2 className="max-w-4xl">
           A requirement is posted at eleven. By noon, <Hl>two hundred newer messages</Hl> sit on
           top of it.
@@ -105,7 +99,6 @@ export default function Home() {
       </Section>
 
       <Section tone="gray">
-        <Eyebrow>How often it happens</Eyebrow>
         <H2>Every day, in every group, to every broker.</H2>
         <Lead>
           Each morning begins with scrolling back through the night’s messages, and each evening
@@ -115,7 +108,6 @@ export default function Home() {
       </Section>
 
       <Section tone="black">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">What it costs</p>
         <H2>Hours lost, and deals lost with them.</H2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
@@ -132,7 +124,6 @@ export default function Home() {
       </Section>
 
       <Section>
-        <Eyebrow>What brokers do about it</Eyebrow>
         <H2>Stars, notebooks and spreadsheets.</H2>
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card title="Star and forget">Starred messages pile up and are never opened again.</Card>
@@ -149,14 +140,13 @@ export default function Home() {
       </Section>
 
       <Section tone="gray">
-        <Eyebrow>The real cause</Eyebrow>
         <H2 className="max-w-4xl">
           The groups are not the problem. They are where the deals are. The problem is that{' '}
           <Hl>no one can read thousands of messages a day</Hl> and still catch the one that
           matters.
         </H2>
         <Link to="/product" className={`${btn} mt-8`}>
-          See how Propsell works →
+          See how Propsell works
         </Link>
       </Section>
     </>

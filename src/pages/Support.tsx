@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { Eyebrow, H2, Hl, PageHero, Section, btn } from '../components/ui'
+import { H2, Hl, PageHero, Section, btn } from '../components/ui'
 import { CONTACT_EMAIL } from '../lib/app'
 
 const FAQS = [
@@ -24,9 +24,7 @@ export default function Support() {
   return (
     <>
       <PageHero
-        eyebrow="Support"
         title={<>Hi, how can we <Hl>help?</Hl></>}
-        lead="Explore popular topics, or write to the Propsell team."
       >
         <label className="mt-8 block max-w-2xl">
           <span className="sr-only">Search for help</span>
@@ -41,7 +39,7 @@ export default function Support() {
       </PageHero>
 
       <Section tone="gray">
-        <Eyebrow>Popular questions</Eyebrow>
+        <H2>Popular questions</H2>
         <div className="mt-8 max-w-3xl divide-y divide-slate-200 rounded-md border border-slate-200 bg-white">
           {shown.map(([question, answer]) => (
             <details key={question} className="group px-5 py-4">
@@ -59,11 +57,10 @@ export default function Support() {
       </Section>
 
       <Section>
-        <Eyebrow>Get in touch</Eyebrow>
         <H2>Still need help?</H2>
         <p className="mt-4 max-w-2xl text-lg text-slate-700">
-          Write your question below, and the Propsell team replies within 1 working day. Include
-          the phone number you use with Propsell. Never send your password or an OTP code.
+          The Propsell team replies within 1 working day. Include the phone number you use with
+          Propsell. Never send your password or an OTP code.
         </p>
         <label className="mt-6 block max-w-2xl">
           <span className="sr-only">Your question</span>

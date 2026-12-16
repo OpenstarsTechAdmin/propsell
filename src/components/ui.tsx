@@ -5,12 +5,6 @@ export const btn =
 export const btnOutline =
   'inline-flex items-center justify-center gap-2 rounded-md border border-brand-600 px-5 py-3 text-sm font-semibold text-brand-600 hover:bg-brand-50'
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{children}</p>
-  )
-}
-
 /** A blue word or phrase inside a headline. */
 export function Hl({ children }: { children: ReactNode }) {
   return <span className="text-brand-600">{children}</span>
@@ -39,7 +33,7 @@ export function Section({
 
 export function H2({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <h2 className={`mt-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl ${className}`}>
+    <h2 className={`text-balance text-3xl font-bold tracking-tight sm:text-4xl ${className}`}>
       {children}
     </h2>
   )
@@ -50,12 +44,10 @@ export function Lead({ children, className = '' }: { children: ReactNode; classN
 }
 
 export function PageHero({
-  eyebrow,
   title,
   lead,
   children,
 }: {
-  eyebrow: string
   title: ReactNode
   lead?: ReactNode
   children?: ReactNode
@@ -63,8 +55,7 @@ export function PageHero({
   return (
     <section className="border-b border-slate-200 bg-white">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+        <h1 className="max-w-4xl text-balance text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
           {title}
         </h1>
         {lead && <Lead>{lead}</Lead>}
@@ -96,7 +87,7 @@ export function CtaBand({ signupUrl }: { signupUrl: string }) {
         href={signupUrl}
         className="mt-8 inline-flex rounded-md bg-white px-5 py-3 text-sm font-semibold text-brand-600 hover:bg-brand-50"
       >
-        Create account →
+        Create account
       </a>
     </Section>
   )

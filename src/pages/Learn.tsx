@@ -1,4 +1,4 @@
-import { Card, CtaBand, Eyebrow, H2, Hl, PageHero, Section } from '../components/ui'
+import { Card, CtaBand, H2, Hl, PageHero, Section } from '../components/ui'
 import { APP_URL } from '../lib/app'
 
 const STEPS = [
@@ -12,14 +12,12 @@ export default function Learn() {
   return (
     <>
       <PageHero
-        eyebrow="Learn"
         title={<>Get started in <Hl>minutes.</Hl></>}
         lead="An account begins with a phone number. WhatsApp is connected from the web application, the groups to be read are chosen, and the first matches appear within minutes."
       />
 
       <Section tone="gray">
-        <Eyebrow>Getting started</Eyebrow>
-        <H2>Four steps.</H2>
+        <H2>Four steps</H2>
         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="rounded-md border border-slate-200 bg-white p-6">
@@ -32,8 +30,7 @@ export default function Learn() {
       </Section>
 
       <Section>
-        <Eyebrow>Guides</Eyebrow>
-        <H2>Step by step.</H2>
+        <H2>Guides</H2>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <Card title="Reading a lead or a listing">
             Each record shows the requirement or the property, budget or price, locality and size,

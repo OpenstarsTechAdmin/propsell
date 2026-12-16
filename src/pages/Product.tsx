@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { Card, CtaBand, Eyebrow, H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
+import { Card, CtaBand, H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
 import { APP_URL } from '../lib/app'
 
 const SAMPLE = [
@@ -32,7 +32,6 @@ function Demo() {
       </div>
       <div className="rounded-md bg-black p-6 text-white" aria-live="polite">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Propsell reads</p>
-        {!shown && <p className="mt-4 text-slate-400">Press the button to see the result.</p>}
         {shown && (
           <div className="animate-fade-in">
             {SAMPLE.filter((m) => m.kind).map((m) => (
@@ -62,7 +61,6 @@ export default function Product() {
   return (
     <>
       <PageHero
-        eyebrow="Product"
         title={<>Propsell turns <Hl>WhatsApp groups</Hl> into matched deals.</>}
         lead="Propsell is software for property brokers. It reads the property groups a broker chooses, picks out every buyer requirement and every listing, and shows which ones match. The broker continues to use WhatsApp exactly as before."
       >
@@ -70,7 +68,6 @@ export default function Product() {
       </PageHero>
 
       <Section tone="gray">
-        <Eyebrow>How it works</Eyebrow>
         <H2>From a messy group to a clean match.</H2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           <Card title="1 · Connect WhatsApp">
@@ -90,14 +87,13 @@ export default function Product() {
 
       <Section className="grid gap-10 lg:grid-cols-2">
         <div>
-          <Eyebrow>Ask Rahaa</Eyebrow>
           <H2>Ask about your deals in your own words.</H2>
           <Lead>
             Rahaa is the assistant inside Propsell. Ask in English, Hindi or Marathi, and it answers
             from your own leads and listings, with the records it used shown beside the answer.
           </Lead>
           <a href={`${APP_URL}/signup`} className={`${btn} mt-8`}>
-            Create account →
+            Create account
           </a>
         </div>
         <div className="space-y-3 self-center">

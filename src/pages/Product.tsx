@@ -1,140 +1,280 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import CtaBand from '../components/CtaBand'
+import Icon from '../components/Icon'
 
-import { RahaaChat } from '../components/AiDemo'
-import { Card, CtaBand, H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
-import { APP_URL } from '../lib/app'
-
-const SAMPLE = [
-  { text: 'Need 2 BHK Wakad, ready possession, under 85L', kind: 'Lead', chips: ['2 BHK', 'Wakad', 'Under ₹85L', 'Ready'] },
-  { text: 'Good morning all', kind: null, chips: [] },
-  { text: 'Ready 2 BHK Wakad, 82L, available now', kind: 'Listing', chips: ['2 BHK', 'Wakad', '₹82L', 'Available now'] },
-  { text: 'Anyone with flats in Baner?', kind: null, chips: [] },
+const MESSAGES = [
+  'Need 2 BHK Wakad, ready possession, under 85L',
+  'Good morning all 🙏',
+  'Ready 2 BHK Wakad, 82L, available now',
+  '3 BHK Baner 1.4Cr, Dec possession',
 ]
 
-// Lead, then listing, then match: one reveal per step.
-const STEP_MS = 900
+const FOUND: { at: number; label: string; chips: string[] }[] = [
+  { at: 0, label: 'Buyer found', chips: ['2 BHK', 'Wakad', 'Under ₹85L', 'Ready'] },
+  { at: 2, label: 'Listing found', chips: ['2 BHK', 'Wakad', '₹82L', 'Available now'] },
+]
+
+// [text, kind]: 'em' is a Propsell message, 'me' is the broker, '' is the customer.
+const CV: [string, 'em' | 'me' | ''][][] = [
+  [
+    ['Propsell found a match: Wakad 2 BHK, 82L', 'em'],
+    ['Buyer #214 needs exactly this. Open the match.', 'em'],
+    ['Replying myself', 'me'],
+  ],
+  [
+    ['Match found. Draft reply ready.', 'em'],
+    ['Hi, a ready 2 BHK in Wakad at 82L fits your budget. Free for a visit this weekend?', ''],
+    ['Approve and send', 'me'],
+  ],
+  [
+    ['Buyer #214 asked about parking and price.', 'em'],
+    ['Propsell answered, and booked a site visit for Saturday, 11 am.', ''],
+    ['Deal closed ✓ Broker notified', 'me'],
+  ],
+]
 
 function Demo() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [step, setStep] = useState(0)
-  const [run, setRun] = useState(0)
+  const [step, setStep] = useState(0) // 0 idle, 1 buyer, 2 listing, 3 match
+  const timers = useRef<number[]>([])
 
-  // Start once when the demo scrolls into view; "Play again" bumps `run`.
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setRun((r) => r || 1)
-          io.disconnect()
-        }
-      },
-      { threshold: 0.4 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  useEffect(() => {
-    if (!run) return
+  const run = () => {
+    timers.current.forEach(clearTimeout)
     setStep(0)
-    const timers = [1, 2, 3].map((n) => setTimeout(() => setStep(n), n * STEP_MS))
-    return () => timers.forEach(clearTimeout)
-  }, [run])
+    timers.current = [300, 1200, 2400].map((ms, i) => window.setTimeout(() => setStep(i + 1), ms))
+  }
 
-  const found = SAMPLE.filter((m) => m.kind)
-  const lit = (m: (typeof SAMPLE)[number]) => m.kind && found.indexOf(m) < step
-
+  const shown = FOUND.slice(0, Math.min(step, 2))
   return (
-    <div ref={ref} className="mt-12 grid gap-6 rounded-md border border-slate-200 bg-slate-50 p-6 lg:grid-cols-2">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Group messages</p>
-        <ul className="mt-4 space-y-3">
-          {SAMPLE.map((m) => (
-            <li
-              key={m.text}
-              className={`rounded-md border bg-white px-4 py-3 text-[15px] ${lit(m) ? 'border-brand-600' : 'border-slate-200'}`}
-            >
-              {m.text}
-            </li>
-          ))}
-        </ul>
-        <button type="button" className={`${btn} mt-5`} onClick={() => setRun((r) => r + 1)} disabled={run > 0 && step < 3}>
-          Play again
-        </button>
-      </div>
-      <div className="flex flex-col rounded-md bg-black p-6 text-white" aria-live="polite">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Propsell reads</p>
-        {step === 0 && <p className="m-auto py-10 text-center text-slate-400">Reading the messages…</p>}
-        {found.slice(0, step).map((m) => (
-          <div key={m.text} className="mt-4 animate-fade-in">
-            <p className="text-sm text-slate-400">{m.kind} found</p>
-            <div data-stagger className="mt-2 flex flex-wrap gap-2">
-              {m.chips.map((c) => (
-                <span key={c} className="rounded-md bg-white/10 px-3 py-1 text-sm">{c}</span>
-              ))}
-            </div>
+    <div className="demo">
+      <div className="msgs">
+        <h4>Group messages</h4>
+        {MESSAGES.map((m, i) => (
+          <div key={m} className={shown.some((f) => f.at === i) ? 'on' : undefined}>
+            {m}
           </div>
         ))}
-        {step >= 3 && (
-          <div className="animate-fade-in">
-            <p className="mt-4 text-sm text-slate-400">Greetings and questions with no details are left out.</p>
-            <div className="mt-5 rounded-md bg-brand-600 p-4">
-              <p className="font-semibold">Match found</p>
-              <p className="mt-1 text-sm">The buyer needs a 2 BHK in Wakad under ₹85L. The listing is a ready 2 BHK in Wakad at ₹82L.</p>
-            </div>
+        <button className="btn" type="button" onClick={run}>
+          <Icon name="play" size={16} />
+          Run Propsell
+        </button>
+      </div>
+      <div className="out" aria-live="polite">
+        <h4>Propsell reads</h4>
+        {shown.map((f) => (
+          <div key={f.label}>
+            <div className="found">{f.label}</div>
+            {f.chips.map((c) => (
+              <span key={c} className="chip">
+                {c}
+              </span>
+            ))}
+          </div>
+        ))}
+        {step === 3 && (
+          <div className="match">
+            <b>
+              <Icon name="check" size={16} /> Match found
+            </b>
+            Buyer needs 2 BHK in Wakad under ₹85L. Listing: 2 BHK, Wakad, ₹82L.
+            <br />
+            <small>Alert sent to your phone · 3 seconds</small>
           </div>
         )}
       </div>
-      <p className="text-sm text-slate-500 lg:col-span-2">Sample messages, for illustration.</p>
     </div>
+  )
+}
+
+function Modes() {
+  const [mode, setMode] = useState(0)
+  return (
+    <>
+      <div className="tabs">
+        {['Manual', 'Semi-auto', 'Autonomous'].map((t, i) => (
+          <button key={t} type="button" className={mode === i ? 'on' : undefined} onClick={() => setMode(i)}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <div className="cv" key={mode}>
+        {CV[mode].map(([text, kind]) => (
+          <span key={text} className={kind === 'me' ? 'me' : undefined}>
+            {kind === 'em' && (
+              <>
+                <em>Propsell</em>
+                <br />
+              </>
+            )}
+            {text.split(' ✓ ').map((part, i) => (
+              <Fragment key={part}>
+                {i > 0 && (
+                  <>
+                    {' '}
+                    <Icon name="check" size={14} />{' '}
+                  </>
+                )}
+                {part}
+              </Fragment>
+            ))}
+          </span>
+        ))}
+      </div>
+    </>
   )
 }
 
 export default function Product() {
   return (
     <>
-      <PageHero
-        title={<>Propsell turns <Hl>WhatsApp groups</Hl> into matched deals.</>}
-        lead="Propsell is software for property brokers. It reads the property groups a broker chooses, picks out every buyer requirement and every listing, and shows which ones match. The broker continues to use WhatsApp exactly as before."
-      >
-        <Demo />
-      </PageHero>
-
-      <Section tone="gray">
-        <H2>From a messy group to a clean match.</H2>
-        <div data-stagger className="mt-10 grid gap-4 md:grid-cols-3">
-          <Card title="1 · Connect WhatsApp">
-            Scan a QR code in the web application to link your WhatsApp account, then pick the
-            property groups. Propsell only reads; it never posts in your groups.
-          </Card>
-          <Card title="2 · Extract with Rahaa">
-            Group messages become structured leads and listings, with requirement, budget,
-            locality, configuration and price. The original message stays beside every record.
-          </Card>
-          <Card title="3 · Match and share">
-            See which leads fit your listings and which listings fit your buyers, then share a
-            prepared message on WhatsApp.
-          </Card>
+      <section className="hero">
+        <div className="w c">
+          <div className="tag">Product</div>
+          <h1>
+            Propsell turns <span className="h">WhatsApp groups</span> into matched deals.
+          </h1>
+          <p className="lead">
+            Propsell is AI software for property brokers. It reads the property groups a broker chooses, picks out every
+            buyer requirement and every listing, and shows which ones match. The broker continues to use WhatsApp
+            exactly as before.
+          </p>
+          <Demo />
         </div>
-      </Section>
+      </section>
 
-      <Section className="grid gap-10 lg:grid-cols-2">
-        <div>
-          <H2>Ask about your deals in your own words.</H2>
-          <Lead>
-            Rahaa is the assistant inside Propsell. Ask in English, Hindi or Marathi, and it answers
-            from your own leads and listings, with the records it used shown beside the answer.
-          </Lead>
-          <a href={`${APP_URL}/signup`} className={`${btn} mt-8`}>
-            Create account
+      <section className="g">
+        <div className="w">
+          <div className="rv">
+            <div className="tag">How it works</div>
+            <h2>From a messy group to a clean match.</h2>
+          </div>
+          <div className="grid">
+            <div className="card rv">
+              <div className="ic">
+                <Icon name="link" />
+              </div>
+              <h3>Connect WhatsApp</h3>
+              <p>
+                Scan a QR code from Settings to link your WhatsApp account. then pick the property groups. The
+                connection is read-only.
+              </p>
+            </div>
+            <div className="card rv d1">
+              <div className="ic">
+                <Icon name="scan" />
+              </div>
+              <h3>Extract with Rahaa AI</h3>
+              <p>
+                Group messages become structured leads and listings, with requirement, budget, locality, configuration
+                and price. The original message stays beside every record.
+              </p>
+            </div>
+            <div className="card rv d2">
+              <div className="ic">
+                <Icon name="zap" />
+              </div>
+              <h3>Match and share</h3>
+              <p>
+                See every lead ranked against your listings, with the reason for each score. Add a broker note, then
+                send a prepared message.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="w">
+          <div className="rv">
+            <div className="tag">Three modes</div>
+            <h2>The broker decides how much AI.</h2>
+            <p>Whichever mode is chosen, charges are only on usage.</p>
+          </div>
+          <Modes />
+        </div>
+      </section>
+
+      <section className="g">
+        <div className="w">
+          <div className="rv">
+            <div className="tag">Value</div>
+            <h2>
+              Save [70%] of the time. Recover ₹[35,000]+ a month.
+            </h2>
+          </div>
+          <div className="bars rv" style={{ marginTop: 34 }}>
+            <div className="b1">WhatsApp alone · ₹[72,000] lost every month</div>
+            <div className="b2">With Propsell · ₹[1,500–2,000] a month</div>
+          </div>
+          <div className="grid rv">
+            <div className="card vs">
+              <h3>WhatsApp alone</h3>
+              <b>₹[72,000]</b>
+              <p>lost every month</p>
+              <p>[30%] of requirements unanswered</p>
+              <p>[40 hours] a month spent scrolling</p>
+            </div>
+            <div className="card vs">
+              <h3>With Propsell</h3>
+              <b>₹[1,500–2,000]</b>
+              <p>a month</p>
+              <p>[40% more] matches found</p>
+              <p>[28 hours] a month saved · replies [5x] faster</p>
+            </div>
+          </div>
+          <p style={{ marginTop: 28 }}>A single extra deal covers many months of use.</p>
+        </div>
+      </section>
+
+      <section>
+        <div className="w two">
+          <div className="rv">
+            <div className="tag">Walkthrough</div>
+            <h2>A working Pune broker shows it live.</h2>
+            <p>
+              A short video by the founder, himself a working Pune broker, showing Propsell on live groups, start to
+              finish.
+            </p>
+          </div>
+          <div className="rv d1">
+            <div className="vid">
+              <div>
+                <i>
+                  <Icon name="play" size={30} />
+                </i>
+                Founder walkthrough · about 2 m
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="g">
+        <div className="w c rv">
+          <div className="tag">Whitepaper</div>
+          <h2>The full story.</h2>
+          <p className="lead">
+            How Propsell reads messy property chats, how matching works, and why brokers are moving to AI.
+          </p>
+          <a className="btn o" href="#whitepaper">
+            Read the whitepaper
           </a>
         </div>
-        <RahaaChat />
-      </Section>
+      </section>
 
-      <CtaBand signupUrl={`${APP_URL}/signup`} />
+      <section>
+        <div className="w c rv">
+          <div className="tag">Customer stories</div>
+          <div className="big">
+            “A requirement had been sitting in a group for two days. Propsell showed me the match within the hour, and
+            the deal closed that week.”
+          </div>
+          <p style={{ fontWeight: 600, color: 'var(--b)' }}>[Broker name, Pune]</p>
+        </div>
+      </section>
+
+      <CtaBand />
     </>
   )
 }

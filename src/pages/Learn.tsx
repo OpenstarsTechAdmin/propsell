@@ -1,57 +1,70 @@
-import { Card, CtaBand, H2, Hl, PageHero, Section, lift } from '../components/ui'
-import { APP_URL } from '../lib/app'
-
-const STEPS = [
-  ['Create an account', 'Sign up with your phone number and the code we send by SMS, or with Google.'],
-  ['Connect WhatsApp', 'In the web application, open Connect WhatsApp and scan the QR code from Linked Devices on your phone.'],
-  ['Choose your groups', 'Pick the property groups Propsell should read. You can change the list at any time.'],
-  ['See your records', 'Leads and listings appear as messages arrive, with matches between them.'],
-]
+import Icon from '../components/Icon'
 
 export default function Learn() {
   return (
     <>
-      <PageHero
-        title={<>Get started in <Hl>minutes.</Hl></>}
-        lead="An account begins with a phone number. WhatsApp is connected from the web application, the groups to be read are chosen, and the first matches appear within minutes."
-      />
-
-      <Section tone="gray">
-        <H2>Four steps</H2>
-        <ol data-stagger className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(([title, text], i) => (
-            <li key={title} className={`rounded-md border border-slate-200 bg-white p-6 ${lift}`}>
-              <span className="text-3xl font-bold text-brand-600">{i + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold">{title}</h3>
-              <p className="mt-2 text-[15px] leading-7 text-slate-700">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section>
-        <H2>Guides</H2>
-        <div data-stagger className="mt-10 grid gap-4 md:grid-cols-2">
-          <Card title="Reading a lead or a listing">
-            Each record shows the requirement or the property, budget or price, locality and size,
-            with the original WhatsApp message beside it.
-          </Card>
-          <Card title="Area, budget and time filters">
-            Narrow your records by locality, BHK, property type, price range, priority and time,
-            such as today or this week.
-          </Card>
-          <Card title="Finding matches">
-            Open a listing to see buyers that fit it, or a lead to see listings that fit the buyer.
-            Matches follow the city, locality, budget and size on both sides.
-          </Card>
-          <Card title="Asking Rahaa">
-            Ask about your leads and listings in English, Hindi or Marathi. Rahaa replies in the
-            language you write in.
-          </Card>
+      <section className="hero">
+        <div className="w c">
+          <div className="tag">Learn</div>
+          <h1>
+            Get started in <span className="h">minutes.</span>
+          </h1>
+          <p className="lead">
+            An account begins with a phone number. WhatsApp is connected from the web application, the groups to be read
+            are chosen, and the first matches appear within minutes.
+          </p>
         </div>
-      </Section>
+      </section>
 
-      <CtaBand signupUrl={`${APP_URL}/signup`} />
+      <section className="g">
+        <div className="w">
+          <div className="rv">
+            <div className="tag">Tutorials</div>
+            <h2>Step by step.</h2>
+          </div>
+          <div className="grid">
+            <div className="card rv">
+              <div className="ic">
+                <Icon name="target" />
+              </div>
+              <h3>Reading a match card</h3>
+              <p>What each field means and what to reply first.</p>
+            </div>
+            <div className="card rv d1">
+              <div className="ic">
+                <Icon name="sliders" />
+              </div>
+              <h3>Area and budget filters</h3>
+              <p>Show only the matches that matter.</p>
+            </div>
+            <div className="card rv d2">
+              <div className="ic">
+                <Icon name="bot" />
+              </div>
+              <h3>Three modes</h3>
+              <p>Moving between Manual, Semi-auto and Autonomous.</p>
+            </div>
+            <div className="card rv">
+              <div className="ic">
+                <Icon name="coins" />
+              </div>
+              <h3>Tracking tokens</h3>
+              <p>Seeing where tokens were used.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="w rv">
+          <div className="tag">Release notes</div>
+          <h2>What is new.</h2>
+          <div className="card">
+            <h3>[Date] · Version [x.x]</h3>
+            <p>What changed and why it matters. Every update is listed by date, newest first.</p>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

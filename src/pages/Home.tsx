@@ -1,138 +1,207 @@
 import { Link } from 'react-router-dom'
+import Icon from '../components/Icon'
 
-import { LiveExtraction } from '../components/AiDemo'
-import { Card, H2, Hl, Lead, Section, btn, btnOutline } from '../components/ui'
-import { APP_URL } from '../lib/app'
-
-const GROUPS = [
-  'Wakad Buyers',
-  'Baner Listings',
-  'Hinjewadi Resale',
-  'Builder Updates',
-  'Pune East Brokers',
-  'Kharadi Launches',
-  'Channel Partners',
-  'and many more',
+const FEED = [
+  'Need 2 BHK Wakad, ready possession, under 85L',
+  'Anyone with flats in Baner?',
+  'Good morning all',
+  'Ready 2 BHK Wakad, 82L, available now',
 ]
+
+function Feed() {
+  const once = (k: number) => (
+    <>
+      {FEED.map((m) => (
+        <span key={`${k}-${m}`}>{m}</span>
+      ))}
+      <span className="more">…and 200 more messages</span>
+    </>
+  )
+  // Two copies so the scroll animation loops without a jump.
+  return (
+    <div className="feed">
+      {once(0)}
+      {once(1)}
+    </div>
+  )
+}
 
 export default function Home() {
   return (
     <>
-      <section className="border-b border-slate-200 bg-white">
-        <div data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+      <section className="hero home">
+        <div className="w two">
           <div>
-            <h1 className="text-balance text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
-              Property brokers do not lose deals because they are slow. They lose them because
-              their entire business sits inside <Hl>WhatsApp groups.</Hl>
+            <div className="tag">Property brokers in India</div>
+            <h1>
+              Property brokers do not lose deals because they are slow. They lose them because their entire business
+              sits inside <span className="h">WhatsApp groups.</span>
             </h1>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/product" className={btn}>
-                See how Propsell works
-              </Link>
-              <a href={`${APP_URL}/signup`} className={btnOutline}>
-                Create account
-              </a>
+          </div>
+          <div className="pw">
+            <div className="fl k" style={{ top: 120, left: -10 }}>
+              214 unread
+            </div>
+            <div className="fl" style={{ bottom: 90, right: -6, animationDelay: '1.5s' }}>
+              A match, missed ✕
+            </div>
+            <div className="phone">
+              <div className="bar">Wakad Buyers · Baner Listings · +48 more</div>
+              <Feed />
             </div>
           </div>
-          <LiveExtraction />
         </div>
       </section>
 
-      <Section tone="gray" className="grid gap-10 lg:grid-cols-2">
-        <div>
-          <H2>A broker with no office system.</H2>
-          <Lead>
-            A property broker in India works without an office system. Buyer requirements arrive
-            in one group, listings in another, and builder inventory in a third. Most brokers
-            belong to twenty, thirty, sometimes fifty groups, and every one of them is active
-            from morning till night.
-          </Lead>
+      <section className="g">
+        <div className="w two">
+          <div className="rv">
+            <div className="tag">Who this is about</div>
+            <h2>A broker with no office system.</h2>
+            <p>
+              A property broker in India works without an office system. Buyer requirements arrive in one group,
+              listings in another, and builder inventory in a third. Most brokers belong to{' '}
+              <b>twenty, thirty, sometimes fifty groups</b>, and every one of them is active from morning till night.
+            </p>
+          </div>
+          <div className="rv d1 pill" style={{ margin: 0 }}>
+            <span>Wakad Buyers</span>
+            <span>Baner Listings</span>
+            <span>Hinjewadi Resale</span>
+            <span>Builder Updates</span>
+            <span>Pune East Brokers</span>
+            <span>Kharadi Launches</span>
+            <span>Channel Partners</span>
+            <span>+ 43 more</span>
+          </div>
         </div>
-        <ul data-stagger className="flex flex-wrap content-center gap-2.5">
-          {GROUPS.map((g) => (
-            <li key={g} className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium">
-              {g}
-            </li>
-          ))}
-        </ul>
-      </Section>
+      </section>
 
-      <Section>
-        <H2 className="max-w-4xl">
-          A requirement is posted at eleven. By noon, <Hl>two hundred newer messages</Hl> sit on
-          top of it.
-        </H2>
-        <ol data-stagger className="mt-10 grid gap-4 md:grid-cols-3">
-          <li className="rounded-md border border-slate-200 p-5">
-            <b className="block text-2xl text-brand-600">10:00</b>
-            In one group, a ready 2 BHK in Wakad is posted.
-          </li>
-          <li className="rounded-md border border-slate-200 p-5">
-            <b className="block text-2xl text-brand-600">11:00</b>
-            In another group, a buyer asks for exactly that flat.
-          </li>
-          <li className="rounded-md bg-black p-5 text-white">
-            <b className="block text-2xl text-brand-300">12:00</b>
-            Two hundred messages bury both. They never meet.
-          </li>
-        </ol>
-        <Lead>
-          The broker who needed the flat never sees it, and the broker who has the flat never
-          hears about the buyer.
-        </Lead>
-      </Section>
-
-      <Section tone="gray">
-        <H2>Every day, in every group, to every broker.</H2>
-        <Lead>
-          Each morning begins with scrolling back through the night’s messages, and each evening
-          ends the same way. The scrolling never stops, because the next message is always one
-          more chance to miss something.
-        </Lead>
-      </Section>
-
-      <Section tone="black">
-        <H2>Hours lost, and deals lost with them.</H2>
-        <div data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            ['Hours', 'spent every week scrolling and searching for one message.'],
-            ['Deals', 'lost to a reply that came too late.'],
-            ['Commission', 'gone with every deal that never met its buyer.'],
-          ].map(([t, d]) => (
-            <div key={t} className="border-t border-white/25 pt-5">
-              <p className="text-2xl font-bold text-brand-300">{t}</p>
-              <p className="mt-2 text-slate-300">{d}</p>
+      <section>
+        <div className="w c rv">
+          <div className="tag">The problem</div>
+          <div className="big">
+            A requirement is posted at eleven. By noon, <span className="h">two hundred newer messages</span> sit on top
+            of it.
+          </div>
+          <div className="tl">
+            <div>
+              <b>11:00</b>Buyer posts: 2 BHK, Wakad, under 85L
             </div>
-          ))}
+            <div>
+              <b>11:40</b>In another group, a matching flat is posted
+            </div>
+            <div className="x">
+              <b>12:00</b>200+ messages bury both. They never meet.
+            </div>
+          </div>
+          <p style={{ marginTop: 34 }} className="lead">
+            Somewhere in another group, a flat that matches that buyer was posted an hour earlier. The two messages
+            never meet. The broker who needed the flat never sees it, and the broker who has the flat never hears about
+            the buyer.
+          </p>
         </div>
-      </Section>
+      </section>
 
-      <Section>
-        <H2>Stars, notebooks and spreadsheets.</H2>
-        <div data-stagger className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Card title="Star and forget">Starred messages pile up and are never opened again.</Card>
-          <Card title="Copy into notebooks">
-            Requirements are copied into notebooks and phone notes, and go stale in a day.
-          </Card>
-          <Card title="Ask again">
-            The same question goes to the group again, until the group stops answering.
-          </Card>
-          <Card title="Build spreadsheets">
-            Updating the sheet takes more time than the deals it is meant to protect.
-          </Card>
+      <section className="g">
+        <div className="w two">
+          <div className="rv">
+            <div className="tag">How often it happens</div>
+            <h2>Every day, in every group, to every broker.</h2>
+            <p>
+              Each morning begins with scrolling back through the night’s messages, and each evening ends the same way.
+              The scrolling never stops, because the next message is always one more chance to miss something.
+            </p>
+          </div>
+          <div className="rv d1 grid" style={{ margin: 0 }}>
+            <div className="card">
+              <h3>Morning</h3>
+              <p>Scroll back through the night. Hunt for one requirement.</p>
+            </div>
+            <div className="card">
+              <h3>Evening</h3>
+              <p>Scroll again. Hope nothing important was missed.</p>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <Section tone="gray">
-        <H2 className="max-w-4xl">
-          The groups are not the problem. They are where the deals are. The problem is that{' '}
-          <Hl>no one can read thousands of messages a day</Hl> and still catch the one that
-          matters.
-        </H2>
-        <Link to="/product" className={`${btn} mt-8`}>
-          See how Propsell works
-        </Link>
-      </Section>
+      <section className="dk">
+        <div className="w c">
+          <div className="tag">What it costs</div>
+          <h2 className="rv">Hours lost, and deals lost with them.</h2>
+          <div className="grid c rv d1">
+            <div className="num">
+              <span className="cu" data-n="10" data-p="[" data-s=" hrs]">
+                [10 hrs]
+              </span>
+              <small>spent scrolling and searching, every week</small>
+            </div>
+            <div className="num">
+              <span className="cu" data-n="1" data-p="[" data-s=" deal]">
+                [1 deal]
+              </span>
+              <small>lost every month to a reply that came too late</small>
+            </div>
+            <div className="num">
+              <span className="cu" data-n="60000" data-p="[₹" data-s="]">
+                [₹60,000]
+              </span>
+              <small>average commission gone with each lost deal</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="w">
+          <div className="rv">
+            <div className="tag">What brokers do about it</div>
+            <h2>Stars, notebooks and spreadsheets.</h2>
+            <p className="lead">
+              Brokers star messages and forget them. They copy requirements into notebooks and phone notes. They ask the
+              group the same question again, until the group stops answering. Some build spreadsheets, but updating a
+              spreadsheet takes more time than the deals it is meant to protect.
+            </p>
+          </div>
+          <div className="grid">
+            <div className="card rv">
+              <div className="ic">
+                <Icon name="star" />
+              </div>
+              <h3>Star and forget</h3>
+              <p>Starred messages pile up and are never opened again.</p>
+            </div>
+            <div className="card rv d1">
+              <div className="ic">
+                <Icon name="notebook" />
+              </div>
+              <h3>Copy into notebooks</h3>
+              <p>Requirements are re-typed into notes and go stale in a day.</p>
+            </div>
+            <div className="card rv d2">
+              <div className="ic">
+                <Icon name="sheet" />
+              </div>
+              <h3>Build spreadsheets</h3>
+              <p>Updating the sheet takes more time than the deals it protects.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="g">
+        <div className="w c rv">
+          <div className="tag">The real cause</div>
+          <div className="big">
+            The groups are not the problem. They are where the deals are. The problem is that{' '}
+            <span className="h">no one can read thousands of messages a day</span> and still catch the one that matters.
+          </div>
+          <Link className="btn" to="/product">
+            See how Propsell works →
+          </Link>
+        </div>
+      </section>
     </>
   )
 }

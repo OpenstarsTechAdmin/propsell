@@ -1,93 +1,95 @@
-import { H2, Hl, Lead, PageHero, Section, btn } from '../components/ui'
-import { APP_URL } from '../lib/app'
+import { Link } from 'react-router-dom'
 
-function Points({ items }: { items: string[] }) {
-  return (
-    <ul data-stagger className="mt-6 space-y-2 text-[15px] text-slate-700">
-      {items.map((i) => (
-        <li key={i} className="flex gap-3">
-          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
-          {i}
-        </li>
-      ))}
-    </ul>
-  )
-}
+const ALERTS = [
+  ['New match · Wakad', '2 BHK · 82L · Ready'],
+  ['New match · Baner', '3 BHK · 1.4Cr'],
+  ['Reply sent', 'to Buyer #214'],
+]
 
 export default function Platform() {
   return (
     <>
-      <PageHero
-        title={<>Propsell works on the <Hl>web and on mobile.</Hl></>}
-        lead="Propsell begins on the web. The account is created, WhatsApp is connected, and then the mobile app is installed. The WhatsApp connection is made only in the web application, so it is always the first step."
-      />
+      <section className="hero">
+        <div className="w c">
+          <div className="tag">Platform</div>
+          <h1>
+            One Propsell. <span className="h">Web and mobile.</span>
+          </h1>
+          <p className="lead">
+            Propsell begins on the web. The account is created, WhatsApp is connected, and then the mobile app is
+            installed. The WhatsApp connection is made only on the web application, so it is always the first step.
+          </p>
+        </div>
+      </section>
 
-      <Section tone="gray" className="grid items-center gap-12 lg:grid-cols-2">
-        <div className="rounded-md border-[6px] border-black bg-white p-5" aria-hidden="true">
-          <div className="h-3 w-1/3 rounded bg-brand-600" />
-          <div data-stagger className="mt-4 grid grid-cols-3 gap-3">
-            {['Leads', 'Listings', 'Matches'].map((l) => (
-              <div key={l} className="rounded border border-slate-200 p-3 text-sm font-medium">
-                {l}
+      <section className="g">
+        <div className="w two">
+          <div className="rv">
+            <div className="laptop" aria-hidden="true">
+              <i className="b" />
+              <i />
+              <i style={{ width: '70%' }} />
+              <div className="grid" style={{ marginTop: 14 }}>
+                <div className="card" style={{ padding: 14 }}>
+                  <b className="h">₹2,000</b>
+                  <br />
+                  this month
+                </div>
+                <div className="card" style={{ padding: 14 }}>
+                  <b className="h">38</b>
+                  <br />
+                  matches
+                </div>
               </div>
-            ))}
-          </div>
-          <div className="mt-3 space-y-2">
-            <div className="h-3 rounded bg-slate-200" />
-            <div className="h-3 w-4/5 rounded bg-slate-200" />
-            <div className="h-3 w-3/5 rounded bg-slate-200" />
-          </div>
-        </div>
-        <div>
-          <H2>The web application</H2>
-          <Lead>WhatsApp is connected and managed here, along with everything else in your account.</Lead>
-          <Points
-            items={[
-              'Connect WhatsApp and choose groups',
-              'All leads and listings, with filters',
-              'Matches between buyers and listings',
-              'Rahaa, the assistant',
-              'Analytics, profile and settings',
-            ]}
-          />
-          <a href={`${APP_URL}/login`} className={`${btn} mt-8`}>
-            Open the web application
-          </a>
-        </div>
-      </Section>
-
-      <Section className="grid items-center gap-12 lg:grid-cols-2">
-        <div>
-          <H2>The mobile app</H2>
-          <Lead>Your records and Rahaa on your phone, between site visits.</Lead>
-          <Points
-            items={[
-              'A feed of new leads and listings',
-              'Chat with Rahaa',
-              'Share, mark contacted or close a lead in one tap',
-            ]}
-          />
-        </div>
-        <div className="mx-auto w-64 rounded-[2rem] border-[8px] border-black bg-slate-50 p-4" aria-hidden="true">
-          <p className="text-sm font-semibold">Propsell</p>
-          {[
-            ['Lead · Wakad', '2 BHK · under 85L · Ready'],
-            ['Listing · Baner', '3 BHK · 1.4 Cr'],
-          ].map(([t, d]) => (
-            <div key={t} className="mt-3 rounded-md border border-slate-200 bg-white p-3">
-              <p className="text-sm font-semibold text-brand-600">{t}</p>
-              <p className="text-xs text-slate-600">{d}</p>
             </div>
-          ))}
+          </div>
+          <div className="rv d1">
+            <div className="tag">Web application</div>
+            <h2>The full experience</h2>
+            <p>WhatsApp is connected and managed here, and so are analytics, account details, credits and billing.</p>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <Section tone="black" className="text-center">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Android and iOS apps are coming soon.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-slate-300">
-          Until then, everything works in the web application, on a computer or a phone browser.
-        </p>
-      </Section>
+      <section>
+        <div className="w two">
+          <div className="rv">
+            <div className="tag">Mobile application</div>
+            <h2>Made for brokers on the move</h2>
+            <p>Match alerts arrive the moment they happen, and quick replies can be sent between site visits.</p>
+          </div>
+          <div className="rv d1">
+            <div className="phone" style={{ width: 240, height: 440 }}>
+              <div className="bar">Propsell</div>
+              <div style={{ padding: 12 }}>
+                {ALERTS.map(([title, line]) => (
+                  <div key={title} className="card" style={{ padding: 14, marginBottom: 10 }}>
+                    <b className="h">{title}</b>
+                    <p style={{ fontSize: 13 }}>{line}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="dk c">
+        <div className="w rv">
+          <div className="tag">Download</div>
+          <h2>Available on Android and iOS.</h2>
+          <p style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link className="btn wh" to="/signin">
+              Google Play
+            </Link>
+            <Link className="btn wh" to="/signin">
+              App Store
+            </Link>
+          </p>
+          <div className="qr" style={{ margin: '20px auto 10px' }} aria-hidden="true" />
+          <p style={{ fontSize: 14 }}>Scan to download</p>
+        </div>
+      </section>
     </>
   )
 }

@@ -9,6 +9,7 @@ import { Privacy, Terms } from './pages/Legal'
 import Platform from './pages/Platform'
 import Pricing from './pages/Pricing'
 import Product from './pages/Product'
+import Signin from './pages/Signin'
 import Support from './pages/Support'
 
 const TITLES: Record<string, string> = {
@@ -21,6 +22,7 @@ const TITLES: Record<string, string> = {
   '/company': 'Company · Propsell',
   '/privacy': 'Privacy Policy · Propsell',
   '/terms': 'Terms of Service · Propsell',
+  '/signin': 'Sign in · Propsell',
 }
 
 function RouteTitle() {
@@ -46,6 +48,7 @@ export default function App() {
           <Route path="/company" element={<Company />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/signin" element={<Signin />} />
           <Route path="/contact" element={<Navigate to="/support" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

@@ -1,7 +1,7 @@
 # Propsell website
 
 The public marketing site for [Propsell](https://propsell.si): home, product, learn,
-platform, pricing, support, company, privacy policy and terms of service. The app itself lives on a separate deployment at
+platform, pricing, support, company, sign in, privacy policy and terms of service. The app itself lives on a separate deployment at
 **https://app.propsell.si**; this repo only links to it.
 
 Vite + React 19 + TypeScript + Tailwind v4.
@@ -24,17 +24,19 @@ Vite + React 19 + TypeScript + Tailwind v4.
 | `/learn` | `src/pages/Learn.tsx` |
 | `/platform` | `src/pages/Platform.tsx` |
 | `/pricing` | `src/pages/Pricing.tsx` |
-| `/support` | `src/pages/Support.tsx` (FAQ + email contact; `/contact` 301s here) |
+| `/support` | `src/pages/Support.tsx` (FAQ search, query box, Contact support; `/contact` 301s here) |
 | `/company` | `src/pages/Company.tsx` |
+| `/signin` | `src/pages/Signin.tsx` (checks the phone number, then continues to the app login) |
 | `/privacy` | `src/pages/Legal.tsx` (`Privacy`) |
 | `/terms` | `src/pages/Legal.tsx` (`Terms`) |
 
 Every page renders inside `src/components/Layout.tsx` (header with the centred logo,
-footer with the disclaimer and legal links); shared pieces are in
-`src/components/ui.tsx`.
+footer with the disclaimer and legal links, and the floating "Start free" button).
+`src/components/CtaBand.tsx` is the shared closing band.
 
-Sign-in and create-account links point at `VITE_APP_URL` (default
-`https://app.propsell.si`). Set it in `.env` for local testing; `.env.example`
+Sign in, Start free and the store buttons open `/signin`, which sends a valid phone
+number on to `VITE_APP_URL/login` (default `https://app.propsell.si`), where the OTP is
+sent and checked. Set it in `.env` for local testing; `.env.example`
 documents it.
 
 ## Deploy
@@ -55,17 +57,18 @@ requests and pushes to `main`.
 
 - Tailwind v4 is configured in `src/index.css` via `@theme` (palette `brand-*` with
   `brand-600` = `#004aad`, the logo blue; Poppins). Do **not** add a `tailwind.config.js`.
-- Style: white background, black text, `#004aad` for buttons and highlighted headline
-  words. No dark mode or emoji icons. Motion is limited to scroll reveal (`data-reveal`,
-  `data-stagger`, observed in `Layout.tsx`, CSS in `index.css`), hover lift, the Product
-  demo and the two live AI panels in `src/components/AiDemo.tsx` (Home hero: messages →
-  Rahaa reads → lead, listing, match; Product: a sample Rahaa chat that types and cites
-  records). Both loop only while on screen, keep a fixed height so the page never jumps,
-  are labelled as samples, and show their final state under `prefers-reduced-motion`.
-- Content must match the shipped app. Tokens, the pricing calculator, referrals,
-  Semi-auto/Autonomous as features, store badges, social links and usage statistics are
-  held back until they are real; the Company page names the three stages as the vision.
+- Design and copy follow the brief: `Propsell Website.html` (layout, classes, mockups)
+  and `Propsell Website.docx` (wording). Where both cover an element the docx wording
+  wins; bracketed values such as `[10 hrs]` are the brief's placeholders, kept until real
+  figures replace them. No black backgrounds: the mockup's black blocks are brand blue
+  (`.dk`, `.tot`, `.match`) and the footer is light grey.
+- Styles live in `src/site.css` (ported from the mockup, inside `@layer components` so
+  Tailwind utilities on the legal pages still win). Motion: `.rv` scroll reveal and `.cu`
+  counters (observed in `Layout.tsx`), the phone feed, floating badges, the Product demo
+  and mode tabs; all off under `prefers-reduced-motion`.
+- The pricing estimate is `src/lib/pricing.ts` (`npm test` checks the brief's example:
+  20 groups, 25 messages, Manual = 1,350 tokens, 44 months).
 - `src/lib/app.ts` holds `APP_URL`, `CONTACT_EMAIL` and `OPENSTARS_URL` (the Company
   page shows the Openstars link only once that is set).
-- The logo assets are `public/logo-full.png`, `public/logo-full-white.png` (footer, on black), `public/logo-mark.png`, `public/favicon.png` and `public/apple-touch-icon.png`, trimmed and resized from the 6250 px brand PNGs (not committed).
+- The logo assets are `public/logo-full.png`, `public/logo-full-white.png` (Sign in panel, on blue), `public/logo-mark.png`, `public/favicon.png` and `public/apple-touch-icon.png`, trimmed and resized from the 6250 px brand PNGs (not committed).
 - Copy lives in the page components; there is no CMS.

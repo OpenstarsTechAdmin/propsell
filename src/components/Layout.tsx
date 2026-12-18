@@ -1,165 +1,208 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-
+import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, LOGIN_URL } from '../lib/app'
+import Icon from './Icon'
 import PropsellLogo from './PropsellLogo'
-import { APP_URL, CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL } from '../lib/app'
 
-const LEFT = [
-  ['/product', 'Product'],
-  ['/learn', 'Learn'],
-  ['/platform', 'Platform'],
-] as const
-const RIGHT = [
-  ['/pricing', 'Pricing'],
-  ['/support', 'Support'],
-  ['/company', 'Company'],
-] as const
+const DELETION_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Data Deletion Request')}`
 
-const navClass = ({ isActive }: { isActive: boolean }) =>
-  `border-b-2 py-1 ${isActive ? 'border-brand-600 text-black' : 'border-transparent text-slate-600 hover:text-black'}`
-
-function Header() {
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const { pathname } = useLocation()
-  useEffect(() => setOpen(false), [pathname])
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const links = (items: typeof LEFT | typeof RIGHT) =>
-    items.map(([to, label]) => (
-      <NavLink key={to} to={to} className={navClass}>
-        {label}
-      </NavLink>
-    ))
-
+function Nav({ to, children }: { to: string; children: string }) {
   return (
-    <header
-      className={`sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)]' : ''}`}
-    >
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-5 py-4">
-        <nav className="hidden items-center gap-7 text-sm font-medium md:flex">{links(LEFT)}</nav>
-        <Link to="/" aria-label="Propsell home" className="col-start-1 md:col-start-2">
-          <PropsellLogo />
-        </Link>
-        <div className="col-start-3 flex items-center justify-end gap-7 text-sm font-medium">
-          <nav className="hidden items-center gap-7 md:flex">{links(RIGHT)}</nav>
-          <a
-            href={`${APP_URL}/login`}
-            className="hidden rounded-md bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 md:inline-flex"
-          >
-            Sign in
-          </a>
-          <button
-            type="button"
-            className="rounded-md border border-slate-300 px-3 py-1.5 md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen(!open)}
-          >
-            Menu
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav id="mobile-nav" className="border-t border-slate-200 px-5 py-3 md:hidden">
-          <div className="flex flex-col gap-1 text-base font-medium">
-            {[...LEFT, ...RIGHT].map(([to, label]) => (
-              <NavLink key={to} to={to} className="py-2">
-                {label}
-              </NavLink>
-            ))}
-            <a href={`${APP_URL}/login`} className="py-2 text-brand-600">
-              Sign in
-            </a>
-          </div>
-        </nav>
-      )}
-    </header>
+    <NavLink to={to} end data-p className={({ isActive }) => (isActive ? 'on' : undefined)}>
+      {children}
+    </NavLink>
   )
 }
 
-function Footer() {
-  const deletion = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Data deletion request')}`
-  return (
-    <footer className="bg-black text-slate-300">
-      <div className="mx-auto max-w-6xl px-5 py-14 text-sm leading-7">
-        <img src="/logo-full-white.png" alt="Propsell" className="h-8 w-auto" />
-        <p className="mt-6 max-w-3xl">
-          Openstars Private Limited is committed to making Propsell accessible to everyone,
-          including people with disabilities. We keep improving, and we welcome your feedback and
-          requests. Please{' '}
-          <Link to="/support" className="text-white underline underline-offset-2">
-            let us know
-          </Link>
-          .
-        </p>
-        <p className="mt-5 max-w-3xl">
-          <span className="font-semibold text-white">Disclaimer.</span> Propsell is software.
-          Propsell is not a real estate broker or agent. Brokers using Propsell are responsible
-          for their own RERA registration and legal compliance.
-        </p>
-        <p className="mt-5">Your data is handled as per our Privacy Policy.</p>
-        <nav className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-white">
-          <Link to="/terms" className="hover:underline">Terms of Service</Link>
-          <Link to="/privacy" className="hover:underline">Privacy Policy</Link>
-          <a href={deletion} className="hover:underline">Data Deletion Request</a>
-          <Link to="/support" className="hover:underline">Contact Support</Link>
-        </nav>
-        {/* shortcut: store badges are left out until the apps are published. */}
-        <p className="mt-5">
-          Follow us on{' '}
-          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="text-white underline underline-offset-2">
-            LinkedIn
-          </a>
-          {' · '}
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-white underline underline-offset-2">
-            Instagram
-          </a>
-        </p>
-        <p className="mt-8 border-t border-white/15 pt-6">
-          Propsell is a product of Openstars Private Limited, Office No. 101, First Floor,
-          Innov8, Suman Business Park, Kalyani Nagar, Pune, Maharashtra 411014, India.
-        </p>
-        <p>© 2026 Openstars Private Limited</p>
-      </div>
-    </footer>
-  )
+function countUp(el: HTMLElement) {
+  const n = Number(el.dataset.n)
+  const p = el.dataset.p ?? ''
+  const s = el.dataset.s ?? ''
+  let t0: number | null = null
+  const step = (t: number) => {
+    t0 ??= t
+    const k = Math.min((t - t0) / 1500, 1)
+    el.textContent = p + Math.round(n * k).toLocaleString('en-IN') + s
+    if (k < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
 }
 
 export default function Layout() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (!hash) window.scrollTo(0, 0)
-  }, [pathname, hash])
+  const { pathname } = useLocation()
+  const page = pathname.replace(/^\//, '') || 'home'
+  const [menu, setMenu] = useState(false)
 
-  // Reveal each [data-reveal] block as it scrolls into view (CSS in index.css).
+  // The phone menu closes on navigation and on Escape, and stops the page scrolling behind it.
+  useEffect(() => setMenu(false), [pathname])
   useEffect(() => {
+    if (!menu) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [menu])
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  // Reveal .rv blocks on scroll and run the .cu counters inside them.
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in')
-            io.unobserve(e.target)
-          }
-        }),
-      { rootMargin: '0px 0px -60px 0px' },
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          e.target.classList.add('in')
+          e.target.querySelectorAll<HTMLElement>('.cu').forEach((c) => {
+            if (reduce) {
+              c.textContent = (c.dataset.p ?? '') + Number(c.dataset.n).toLocaleString('en-IN') + (c.dataset.s ?? '')
+            } else countUp(c)
+          })
+          io.unobserve(e.target)
+        }
+      },
+      { threshold: 0.15 },
     )
-    document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => io.observe(el))
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [pathname])
 
   return (
-    <div className="flex min-h-full flex-col bg-white text-black">
-      <Header />
-      <main key={pathname} className="flex-1">
+    <div className="site">
+      <header className="site-header">
+        <nav className="nav">
+          <div>
+            <Nav to="/product">Product</Nav>
+            <Nav to="/learn">Learn</Nav>
+            <Nav to="/platform">Platform</Nav>
+          </div>
+          <Link className="logo" to="/" aria-label="Propsell home">
+            <PropsellLogo />
+          </Link>
+          <div>
+            <Nav to="/pricing">Pricing</Nav>
+            <Nav to="/support">Support</Nav>
+            <Nav to="/company">Company</Nav>
+            <a className="btn o s" href={LOGIN_URL}>
+              Sign in
+            </a>
+          </div>
+        </nav>
+        <div className="mnav">
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label="Open menu"
+            aria-expanded={menu}
+            aria-controls="site-menu"
+            onClick={() => setMenu(true)}
+          >
+            <Icon name="menu" size={22} />
+          </button>
+          <Link className="logo" to="/" aria-label="Propsell home">
+            <PropsellLogo />
+          </Link>
+          <a className="btn o s" href={LOGIN_URL}>
+            Sign in
+          </a>
+        </div>
+      </header>
+
+      {menu && (
+        <>
+          <div className="drawer-bg" onClick={() => setMenu(false)} aria-hidden="true" />
+          <nav id="site-menu" className="drawer" aria-label="Menu">
+            <div className="drawer-head">
+              <PropsellLogo />
+              <button type="button" className="menu-btn" aria-label="Close menu" onClick={() => setMenu(false)}>
+                <Icon name="close" size={22} />
+              </button>
+            </div>
+            <Nav to="/">Home</Nav>
+            <Nav to="/product">Product</Nav>
+            <Nav to="/learn">Learn</Nav>
+            <Nav to="/platform">Platform</Nav>
+            <Nav to="/pricing">Pricing</Nav>
+            <Nav to="/support">Support</Nav>
+            <Nav to="/company">Company</Nav>
+            <a className="btn" href={LOGIN_URL}>
+              Start free →
+            </a>
+          </nav>
+        </>
+      )}
+
+      <main key={pathname}>
         <Outlet />
       </main>
-      <Footer />
+
+      {page !== 'home' && (
+        <a className="btn start-free" href={LOGIN_URL}>
+          Start free →
+        </a>
+      )}
+
+      <footer className="site-footer">
+        <div className="w">
+          <nav className="links" aria-label="Footer">
+            <Link to="/terms">Terms of Service</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <a href={DELETION_MAILTO}>Data Deletion Request</a>
+            <Link to="/support">Contact Support</Link>
+          </nav>
+          <div className="legal">
+            <p>
+              Openstars Private Limited is committed to making Propsell accessible to everyone. We keep improving, and we
+              welcome your feedback and requests. <Link to="/support">Please let us know.</Link>
+            </p>
+            <p>
+              <b>Disclaimer</b>
+              <br />
+              Propsell is software. Propsell is not a real estate broker or agent. Brokers using Propsell are responsible
+              for their own RERA registration and legal compliance.
+            </p>
+            <p>
+              Your data is handled as per our <Link to="/privacy">policy</Link>
+            </p>
+            <p>
+              Propsell is a product of Openstars Private Limited, Office No. 101, First Floor, Innov8, Suman Business
+              Park, Kalyani Nagar, Pune, Maharashtra 411014, India.
+            </p>
+          </div>
+          <div className="stores">
+            <a className="btn o" href="#">
+              <Icon name="apple" size={16} />
+              Download on the App Store
+            </a>
+            <a className="btn o" href="#">
+              <Icon name="googleplay" size={15} />
+              Get it on Google Play
+            </a>
+          </div>
+          <div className="follow">
+            <span>Follow us on:</span>
+            <a className="social" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              <Icon name="linkedin" size={15} />
+              LinkedIn
+            </a>
+            <a className="social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+              <Icon name="instagram" size={16} />
+              Instagram
+            </a>
+          </div>
+          <div className="bottom">
+            <Link className="logo" to="/" aria-label="Propsell home">
+              <PropsellLogo />
+            </Link>
+            <p>© 2026 Openstars Private Limited</p>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

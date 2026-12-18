@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { access, readFile } from 'node:fs/promises'
+import { monthlyTokens } from '../src/lib/pricing.ts'
 
 const exists = (url) =>
   access(url).then(() => true, () => false)
@@ -38,23 +39,24 @@ test('every page route is registered inside the shared layout', async () => {
   }
 })
 
-test('Sign-in / Create-account links point at APP_URL, not internal routes', async () => {
+test('Sign in and Start free go straight to the app login, not internal routes', async () => {
   for (const file of pageFiles) {
     const src = await read(new URL(`../${file}`, import.meta.url))
-    assert.doesNotMatch(src, /to="\/(login|signup)"/, `${file} has an internal auth link`)
-    assert.doesNotMatch(src, /href="\/(login|signup)"/, `${file} has an internal auth link`)
+    assert.doesNotMatch(src, /(to|href)="\/(login|signup|signin)"/, `${file} has an internal auth link`)
   }
+  const lib = await read(new URL('../src/lib/app.ts', import.meta.url))
+  assert.match(lib, /LOGIN_URL = `\$\{APP_URL\}\/login`/)
   const layout = await read(new URL('../src/components/Layout.tsx', import.meta.url))
-  assert.match(layout, /\$\{APP_URL\}\/login/)
-  const home = await read(new URL('../src/pages/Home.tsx', import.meta.url))
-  assert.match(home, /\$\{APP_URL\}\/signup/)
+  assert.match(layout, /href=\{LOGIN_URL\}/)
+  const app = await read(new URL('../src/App.tsx', import.meta.url))
+  assert.doesNotMatch(app, /signin/i)
 })
 
 test('APP_URL defaults to the app host and the contact email is set', async () => {
   const lib = await read(new URL('../src/lib/app.ts', import.meta.url))
   assert.match(lib, /'https:\/\/app\.propsell\.si'/)
   assert.match(lib, /CONTACT_EMAIL = 'tech@openstars\.in'/)
-  for (const file of ['src/pages/Support.tsx', 'src/pages/Legal.tsx', 'src/components/Layout.tsx']) {
+  for (const file of ['src/pages/Legal.tsx', 'src/components/Layout.tsx']) {
     assert.match(await read(new URL(`../${file}`, import.meta.url)), /CONTACT_EMAIL/, file)
   }
 })
@@ -96,12 +98,12 @@ test('app-only paths redirect to app.propsell.si before the SPA fallback', async
   )
 })
 
-test('unbuilt features stay off the site', async () => {
-  // Billing, referrals and store listings do not exist yet; see README "Content must match".
-  for (const file of pageFiles) {
-    const src = await read(new URL(`../${file}`, import.meta.url))
-    assert.doesNotMatch(src, /free tokens|1 token|referral link|App Store|Google Play/i, file)
-  }
+test('pricing calculator matches the brief example', () => {
+  // 20 groups, 25 messages a day, Manual: 1,350 tokens, 44 months covered by a 60,000 deal.
+  assert.equal(monthlyTokens(20, 25, 0, 20), 1350)
+  assert.equal((60000 / monthlyTokens(20, 25, 0, 20)).toFixed(0), '44')
+  assert.ok(monthlyTokens(20, 25, 1, 20) > 1350)
+  assert.equal(monthlyTokens(20, 25, 2, 20), monthlyTokens(20, 25, 1, 20) + 200)
 })
 
 test('no Angular prototype files remain', async () => {

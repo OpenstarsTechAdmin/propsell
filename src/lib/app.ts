@@ -10,3 +10,6 @@ export const OPENSTARS_URL = 'https://openstars.in/'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/showcase/propsellsi/home/'
 export const INSTAGRAM_URL = 'https://www.instagram.com/propsell.si/'
+
+// Every Sign in / Start free link goes straight to the app's login.
+export const LOGIN_URL = `${APP_URL}/login`

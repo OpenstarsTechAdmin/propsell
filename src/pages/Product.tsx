@@ -1,18 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import CtaBand from '../components/CtaBand'
 import Icon from '../components/Icon'
-
-const MESSAGES = [
-  'Need 2 BHK Wakad, ready possession, under 85L',
-  'Good morning all 🙏',
-  'Ready 2 BHK Wakad, 82L, available now',
-  '3 BHK Baner 1.4Cr, Dec possession',
-]
-
-const FOUND: { at: number; label: string; chips: string[] }[] = [
-  { at: 0, label: 'Buyer found', chips: ['2 BHK', 'Wakad', 'Under ₹85L', 'Ready'] },
-  { at: 2, label: 'Listing found', chips: ['2 BHK', 'Wakad', '₹82L', 'Available now'] },
-]
+import { useInView } from '../components/Phone'
 
 // [text, kind]: 'em' is a Propsell message, 'me' is the broker, '' is the customer.
 const CV: [string, 'em' | 'me' | ''][][] = [
@@ -33,55 +22,69 @@ const CV: [string, 'em' | 'me' | ''][][] = [
   ],
 ]
 
+// The product demo video: loads when it nears the screen, plays muted while visible.
 function Demo() {
-  const [step, setStep] = useState(0) // 0 idle, 1 buyer, 2 listing, 3 match
-  const timers = useRef<number[]>([])
+  const video = useRef<HTMLVideoElement>(null)
+  const [ref, inView] = useInView<HTMLDivElement>()
+  const [load, setLoad] = useState(false)
+  const [muted, setMuted] = useState(true)
+  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  // Sources added after mount need load() before the video picks one.
+  useEffect(() => {
+    if (load) video.current?.load()
+  }, [load])
 
-  const run = () => {
-    timers.current.forEach(clearTimeout)
-    setStep(0)
-    timers.current = [300, 1200, 2400].map((ms, i) => window.setTimeout(() => setStep(i + 1), ms))
+  useEffect(() => {
+    const v = video.current
+    if (inView) setLoad(true)
+    if (!v || reduce) return
+    if (inView) v.play().catch(() => {})
+    else v.pause()
+  }, [inView, load, reduce])
+
+  const replay = () => {
+    const v = video.current
+    if (!v) return
+    v.currentTime = 0
+    v.play().catch(() => {})
+  }
+  const toggleSound = () => {
+    const v = video.current
+    if (!v) return
+    v.muted = !v.muted
+    setMuted(v.muted)
+    if (!v.muted) v.play().catch(() => {})
   }
 
-  const shown = FOUND.slice(0, Math.min(step, 2))
   return (
-    <div className="demo">
-      <div className="msgs">
-        <h4>Group messages</h4>
-        {MESSAGES.map((m, i) => (
-          <div key={m} className={shown.some((f) => f.at === i) ? 'on' : undefined}>
-            {m}
-          </div>
-        ))}
-        <button className="btn" type="button" onClick={run}>
-          <Icon name="play" size={16} />
-          Run Propsell
+    <div className="demo-video" ref={ref}>
+      <video
+        ref={video}
+        poster="/product-demo-poster.jpg"
+        muted
+        loop
+        playsInline
+        preload="none"
+        controls={reduce}
+        aria-label="Propsell product demo"
+      >
+        {load && <source src="/product-demo.mp4" type="video/mp4" />}
+      </video>
+      <div className="demo-bar">
+        <img src="/logo-mark.png" alt="Propsell" />
+        <button
+          type="button"
+          className="replay"
+          onClick={toggleSound}
+          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+          title={muted ? 'Sound on' : 'Sound off'}
+        >
+          <Icon name={muted ? 'muted' : 'sound'} size={16} />
         </button>
-      </div>
-      <div className="out" aria-live="polite">
-        <h4>Propsell reads</h4>
-        {shown.map((f) => (
-          <div key={f.label}>
-            <div className="found">{f.label}</div>
-            {f.chips.map((c) => (
-              <span key={c} className="chip">
-                {c}
-              </span>
-            ))}
-          </div>
-        ))}
-        {step === 3 && (
-          <div className="match">
-            <b>
-              <Icon name="check" size={16} /> Match found
-            </b>
-            Buyer needs 2 BHK in Wakad under ₹85L. Listing: 2 BHK, Wakad, ₹82L.
-            <br />
-            <small>Alert sent to your phone · 3 seconds</small>
-          </div>
-        )}
+        <button type="button" className="replay" onClick={replay} aria-label="Replay the demo" title="Replay">
+          <Icon name="replay" size={16} />
+        </button>
       </div>
     </div>
   )
@@ -200,30 +203,71 @@ export default function Product() {
           <div className="rv">
             <div className="tag">Value</div>
             <h2>
-              Save [70%] of the time. Recover ₹[35,000]+ a month.
+              Save <span className="h">70%</span> of the time. Recover <span className="h">₹35,000+</span> a month.
             </h2>
           </div>
-          <div className="bars rv" style={{ marginTop: 34 }}>
-            <div className="b1">WhatsApp alone · ₹[72,000] lost every month</div>
-            <div className="b2">With Propsell · ₹[1,500–2,000] a month</div>
-          </div>
           <div className="grid rv">
-            <div className="card vs">
+            <div className="card">
               <h3>WhatsApp alone</h3>
-              <b>₹[72,000]</b>
-              <p>lost every month</p>
-              <p>[30%] of requirements unanswered</p>
-              <p>[40 hours] a month spent scrolling</p>
+              <ul className="vlist">
+                <li>
+                  <Icon name="minus" size={16} />
+                  <span>
+                    <b>₹72,000</b>
+                    lost every month
+                  </span>
+                </li>
+                <li>
+                  <Icon name="minus" size={16} />
+                  <span>
+                    <b>30%</b>
+                    of requirements unanswered
+                  </span>
+                </li>
+                <li>
+                  <Icon name="minus" size={16} />
+                  <span>
+                    <b>40 hours</b>
+                    a month spent scrolling
+                  </span>
+                </li>
+              </ul>
             </div>
-            <div className="card vs">
+            <div className="card tint">
               <h3>With Propsell</h3>
-              <b>₹[1,500–2,000]</b>
-              <p>a month</p>
-              <p>[40% more] matches found</p>
-              <p>[28 hours] a month saved · replies [5x] faster</p>
+              <ul className="vlist">
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>
+                    <b>₹1,500–2,000</b>
+                    a month
+                  </span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>
+                    <b>40% more</b>
+                    matches found
+                  </span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>
+                    <b>28 hours</b>
+                    a month saved
+                  </span>
+                </li>
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>
+                    <b>5x faster</b>
+                    replies
+                  </span>
+                </li>
+              </ul>
+              <p className="note">A single extra deal covers many months of use.</p>
             </div>
           </div>
-          <p style={{ marginTop: 28 }}>A single extra deal covers many months of use.</p>
         </div>
       </section>
 
@@ -241,7 +285,7 @@ export default function Product() {
             <div className="vid">
               <div>
                 <i>
-                  <Icon name="play" size={30} />
+                  <Icon name="play" size={26} />
                 </i>
                 Founder walkthrough · about 2 m
               </div>
@@ -251,26 +295,25 @@ export default function Product() {
       </section>
 
       <section className="g">
-        <div className="w c rv">
-          <div className="tag">Whitepaper</div>
-          <h2>The full story.</h2>
-          <p className="lead">
-            How Propsell reads messy property chats, how matching works, and why brokers are moving to AI.
-          </p>
-          <a className="btn o" href="#whitepaper">
-            Read the whitepaper
-          </a>
-        </div>
-      </section>
-
-      <section>
-        <div className="w c rv">
-          <div className="tag">Customer stories</div>
-          <div className="big">
-            “A requirement had been sitting in a group for two days. Propsell showed me the match within the hour, and
-            the deal closed that week.”
+        <div className="w grid" style={{ marginTop: 0 }}>
+          <div className="card tint rv">
+            <div className="tag">Whitepaper</div>
+            <h3>The full story.</h3>
+            <p style={{ marginBottom: 20 }}>
+              How Propsell reads messy property chats, how matching works, and why brokers are moving to AI.
+            </p>
+            <a className="btn s" href="#whitepaper" style={{ marginTop: 20 }}>
+              Read the whitepaper
+            </a>
           </div>
-          <p style={{ fontWeight: 600, color: 'var(--b)' }}>[Broker name, Pune]</p>
+          <div className="card rv d1">
+            <div className="tag">Customer stories</div>
+            <p className="quote">
+              “A requirement had been sitting in a group for two days. Propsell showed me the match within the hour, and
+              the deal closed that week.”
+            </p>
+            <div className="by">Broker, Pune</div>
+          </div>
         </div>
       </section>
 

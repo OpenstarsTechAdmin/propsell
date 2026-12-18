@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { LOGIN_URL } from '../lib/app'
 
 const FAQS: [string, string][] = [
   ['How to connect WhatsApp?', 'From the web application, under Connect. Scan the QR code, then choose the groups.'],
@@ -66,12 +66,12 @@ export default function Support() {
           <h2>Still need help?</h2>
           <p>A query can be written below, and the Propsell team replies within 1 working day.</p>
           <textarea rows={4} aria-label="Your query" placeholder="Tell us what happened." />
-          <p style={{ marginTop: 18 }}>
-            <Link className="btn" to="/signin">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', margin: '18px 0 14px' }}>
+            <a className="btn" href={LOGIN_URL}>
               Contact support
-            </Link>{' '}
-            <span style={{ fontSize: 14 }}>Login required</span>
-          </p>
+            </a>
+            <span style={{ fontSize: 14, color: 'var(--muted)' }}>Login required</span>
+          </div>
           <p style={{ fontSize: 15 }}>
             For urgent issues, Contact support leads to the portal, where the digital assistant, Rahaa, handles the first
             query.

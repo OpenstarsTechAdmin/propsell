@@ -1,13 +1,14 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL } from '../lib/app'
+import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, LOGIN_URL } from '../lib/app'
+import Icon from './Icon'
 import PropsellLogo from './PropsellLogo'
 
 const DELETION_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Data Deletion Request')}`
 
 function Nav({ to, children }: { to: string; children: string }) {
   return (
-    <NavLink to={to} data-p className={({ isActive }) => (isActive ? 'on' : undefined)}>
+    <NavLink to={to} end data-p className={({ isActive }) => (isActive ? 'on' : undefined)}>
       {children}
     </NavLink>
   )
@@ -30,6 +31,20 @@ function countUp(el: HTMLElement) {
 export default function Layout() {
   const { pathname } = useLocation()
   const page = pathname.replace(/^\//, '') || 'home'
+  const [menu, setMenu] = useState(false)
+
+  // The phone menu closes on navigation and on Escape, and stops the page scrolling behind it.
+  useEffect(() => setMenu(false), [pathname])
+  useEffect(() => {
+    if (!menu) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [menu])
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
@@ -73,74 +88,119 @@ export default function Layout() {
             <Nav to="/pricing">Pricing</Nav>
             <Nav to="/support">Support</Nav>
             <Nav to="/company">Company</Nav>
-            <Link className="btn s" to="/signin">
+            <a className="btn o s" href={LOGIN_URL}>
               Sign in
-            </Link>
+            </a>
           </div>
         </nav>
+        <div className="mnav">
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label="Open menu"
+            aria-expanded={menu}
+            aria-controls="site-menu"
+            onClick={() => setMenu(true)}
+          >
+            <Icon name="menu" size={22} />
+          </button>
+          <Link className="logo" to="/" aria-label="Propsell home">
+            <PropsellLogo />
+          </Link>
+          <a className="btn o s" href={LOGIN_URL}>
+            Sign in
+          </a>
+        </div>
       </header>
+
+      {menu && (
+        <>
+          <div className="drawer-bg" onClick={() => setMenu(false)} aria-hidden="true" />
+          <nav id="site-menu" className="drawer" aria-label="Menu">
+            <div className="drawer-head">
+              <PropsellLogo />
+              <button type="button" className="menu-btn" aria-label="Close menu" onClick={() => setMenu(false)}>
+                <Icon name="close" size={22} />
+              </button>
+            </div>
+            <Nav to="/">Home</Nav>
+            <Nav to="/product">Product</Nav>
+            <Nav to="/learn">Learn</Nav>
+            <Nav to="/platform">Platform</Nav>
+            <Nav to="/pricing">Pricing</Nav>
+            <Nav to="/support">Support</Nav>
+            <Nav to="/company">Company</Nav>
+            <a className="btn" href={LOGIN_URL}>
+              Start free →
+            </a>
+          </nav>
+        </>
+      )}
 
       <main key={pathname}>
         <Outlet />
       </main>
 
-      {page !== 'home' && page !== 'signin' && (
-        <Link className="btn start-free" to="/signin">
+      {page !== 'home' && (
+        <a className="btn start-free" href={LOGIN_URL}>
           Start free →
-        </Link>
+        </a>
       )}
 
       <footer className="site-footer">
         <div className="w">
-          <Link className="logo" to="/" aria-label="Propsell home">
-            <PropsellLogo />
-          </Link>
-          <p>
-            Openstars Private Limited is committed to making Propsell accessible to everyone.
-            We keep improving, and we welcome your feedback and requests.{' '}
-            <Link to="/support" style={{ margin: 0 }}>
-              Please let us know.
-            </Link>
-          </p>
-          <p>
-            <b>Disclaimer</b>
-            <br />
-            Propsell is software. Propsell is not a real estate broker or agent. Brokers using Propsell are responsible
-            for their own RERA registration and legal compliance.
-          </p>
-          <p>
-            Your data is handled as per our{' '}
-            <Link to="/privacy" style={{ margin: 0 }}>
-              policy
-            </Link>
-          </p>
-          <p>
-            <Link to="/terms">Terms of Service</Link>· <Link to="/privacy">Privacy Policy</Link>·{' '}
-            <a href={DELETION_MAILTO}>Data Deletion Request</a>· <Link to="/support">Contact Support</Link>
-          </p>
-          <p>
-            Propsell is a product of Openstars Private Limited, Office No. 101, First Floor, Innov8, Suman Business Park,
-            Kalyani Nagar, Pune, Maharashtra 411014, India.
-          </p>
-          <div className="stores">
-            <Link className="btn o s" to="/signin">
-              Download on the App Store
-            </Link>
-            <Link className="btn o s" to="/signin">
-              Get it on Google Play
-            </Link>
+          <nav className="links" aria-label="Footer">
+            <Link to="/terms">Terms of Service</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <a href={DELETION_MAILTO}>Data Deletion Request</a>
+            <Link to="/support">Contact Support</Link>
+          </nav>
+          <div className="legal">
+            <p>
+              Openstars Private Limited is committed to making Propsell accessible to everyone. We keep improving, and we
+              welcome your feedback and requests. <Link to="/support">Please let us know.</Link>
+            </p>
+            <p>
+              <b>Disclaimer</b>
+              <br />
+              Propsell is software. Propsell is not a real estate broker or agent. Brokers using Propsell are responsible
+              for their own RERA registration and legal compliance.
+            </p>
+            <p>
+              Your data is handled as per our <Link to="/privacy">policy</Link>
+            </p>
+            <p>
+              Propsell is a product of Openstars Private Limited, Office No. 101, First Floor, Innov8, Suman Business
+              Park, Kalyani Nagar, Pune, Maharashtra 411014, India.
+            </p>
           </div>
-          <p>
-            Follow us on:{' '}
-            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" style={{ margin: 0 }}>
+          <div className="stores">
+            <a className="btn o" href="#">
+              <Icon name="apple" size={16} />
+              Download on the App Store
+            </a>
+            <a className="btn o" href="#">
+              <Icon name="googleplay" size={15} />
+              Get it on Google Play
+            </a>
+          </div>
+          <div className="follow">
+            <span>Follow us on:</span>
+            <a className="social" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              <Icon name="linkedin" size={15} />
               LinkedIn
             </a>
-            ,{' '}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" style={{ margin: 0 }}>
+            <a className="social" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+              <Icon name="instagram" size={16} />
               Instagram
             </a>
-          </p>
-          <p>© 2026 Openstars Private Limited</p>
+          </div>
+          <div className="bottom">
+            <Link className="logo" to="/" aria-label="Propsell home">
+              <PropsellLogo />
+            </Link>
+            <p>© 2026 Openstars Private Limited</p>
+          </div>
         </div>
       </footer>
     </div>

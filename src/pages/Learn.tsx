@@ -1,5 +1,19 @@
 import Icon from '../components/Icon'
 
+// Recent features from the web app, mobile app and Rahaa.
+const FEATURES: [string, string][] = [
+  ['Activity summaries', 'Rahaa sums up a day or a week: new leads and properties, leads contacted and closed, and the busiest localities and groups.'],
+  ['Hindi and Marathi replies', 'Rahaa replies in the language of the question, including Hindi and Marathi.'],
+  ['Answers with sources', 'Every answer from Rahaa lists the records it is based on.'],
+  ['Time-aware search', 'Searches understand today, yesterday, aaj and kal, using the time the WhatsApp message was sent.'],
+  ['Rate answers', 'Answers can be rated with a thumbs up or down in the web application.'],
+  ['SMS sign-in', 'Sign in with a mobile number and a one-time code. No passwords.'],
+  ['Voice to fill records', 'Speak the details of a lead or a property and the form fills itself.'],
+  ['Property photos', 'Add photos to a property and share them from the mobile app.'],
+  ['Broker verification', 'Add a RERA ID, company details and documents to the profile.'],
+  ['Stricter matching', 'City, locality, buy or rent, BHK, budget and property type must agree.'],
+]
+
 export default function Learn() {
   return (
     <>
@@ -59,10 +73,20 @@ export default function Learn() {
         <div className="w rv">
           <div className="tag">Release notes</div>
           <h2>What is new.</h2>
-          <div className="card">
-            <h3>[Date] · Version [x.x]</h3>
-            <p>What changed and why it matters. Every update is listed by date, newest first.</p>
-          </div>
+          <p className="released">
+            Released <time dateTime="2026-12-16">16 December 2026</time>
+          </p>
+          <ul className="features">
+            {FEATURES.map(([title, line]) => (
+              <li key={title}>
+                <Icon name="check" size={16} />
+                <span>
+                  <b>{title}</b>
+                  {line}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

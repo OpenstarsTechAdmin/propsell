@@ -1,16 +1,16 @@
-import { Link } from 'react-router-dom'
+import { LOGIN_URL } from '../lib/app'
 
 export default function CtaBand() {
   return (
-    <section className="dk c">
-      <div className="w rv">
+    <section>
+      <div className="w rv band c">
         <h2>
           Your next deal may already be <span className="h">sitting in a group.</span>
         </h2>
         <p className="lead">Free tokens on sign-up. First match in minutes.</p>
-        <Link className="btn wh" to="/signin">
+        <a className="btn" href={LOGIN_URL}>
           Start free →
-        </Link>
+        </a>
       </div>
     </section>
   )

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { monthlyTokens } from '../lib/pricing'
 import Icon from '../components/Icon'
+import { LOGIN_URL } from '../lib/app'
 
 const MODES = ['Manual', 'Semi-auto', 'Autonomous']
 
@@ -25,14 +25,14 @@ function Calculator() {
           Messages per group, per day: <b>{perDay}</b>
         </label>
         <input id="c-msgs" type="range" min={5} max={60} value={perDay} onChange={(e) => setPerDay(+e.target.value)} />
-        <label htmlFor="c-mode">Mode</label>
-        <select id="c-mode" value={mode} onChange={(e) => setMode(+e.target.value)}>
+        <label id="c-mode">Mode</label>
+        <div className="seg" role="group" aria-labelledby="c-mode">
           {MODES.map((m, i) => (
-            <option key={m} value={i}>
+            <button key={m} type="button" className={mode === i ? 'on' : undefined} aria-pressed={mode === i} onClick={() => setMode(i)}>
               {m}
-            </option>
+            </button>
           ))}
-        </select>
+        </div>
         {mode === 2 && (
           <>
             <label htmlFor="c-chats">
@@ -43,14 +43,18 @@ function Calculator() {
         )}
       </div>
       <div className="tot" aria-live="polite">
-        <div className="n">{inr(tokens)}</div>
-        <small>tokens a month</small>
-        <hr />
-        <div style={{ fontSize: 28, fontWeight: 700 }}>₹{inr(tokens)}</div>
-        <small>estimated cost</small>
-        <hr />
-        <div style={{ fontSize: 28, fontWeight: 700 }}>{(60000 / Math.max(tokens, 1)).toFixed(0)}</div>
-        <small>months covered by one extra deal</small>
+        <div className="tile">
+          <b>{inr(tokens)}</b>
+          <small>tokens a month</small>
+        </div>
+        <div className="tile">
+          <b>₹{inr(tokens)}</b>
+          <small>estimated cost</small>
+        </div>
+        <div className="tile">
+          <b>{(60000 / Math.max(tokens, 1)).toFixed(0)}</b>
+          <small>months covered by one extra deal</small>
+        </div>
       </div>
     </div>
   )
@@ -66,9 +70,9 @@ export default function Pricing() {
             Getting started is <span className="h">free.</span>
           </h1>
           <p className="lead">Free tokens are available on sign-up, enough to connect groups and see the first matches.</p>
-          <Link className="btn" to="/signin">
+          <a className="btn" href={LOGIN_URL}>
             Claim free tokens →
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -162,8 +166,8 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="dk c">
-        <div className="w rv">
+      <section>
+        <div className="w rv band c">
           <div className="tag">Referrals</div>
           <h2>
             Refer a broker. <span className="h">Earn tokens.</span>
@@ -172,9 +176,9 @@ export default function Pricing() {
             A broker who refers another broker earns referral tokens, and the broker who joins earns them too. There is
             no limit on referrals.
           </p>
-          <Link className="btn wh" to="/signin">
+          <a className="btn" href={LOGIN_URL}>
             Get referral link
-          </Link>
+          </a>
         </div>
       </section>
     </>

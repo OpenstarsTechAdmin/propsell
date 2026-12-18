@@ -18,7 +18,6 @@ const PAGES = {
   '/pricing': 'Pricing',
   '/support': 'Support',
   '/company': 'Company',
-  '/signin': 'Signin',
 }
 const pageFiles = [
   ...Object.values(PAGES).map((name) => `src/pages/${name}.tsx`),
@@ -40,16 +39,17 @@ test('every page route is registered inside the shared layout', async () => {
   }
 })
 
-test('Sign in goes through /signin, which continues to the app login', async () => {
+test('Sign in and Start free go straight to the app login, not internal routes', async () => {
   for (const file of pageFiles) {
     const src = await read(new URL(`../${file}`, import.meta.url))
-    assert.doesNotMatch(src, /to="\/(login|signup)"/, `${file} has an internal auth link`)
-    assert.doesNotMatch(src, /href="\/(login|signup)"/, `${file} has an internal auth link`)
+    assert.doesNotMatch(src, /(to|href)="\/(login|signup|signin)"/, `${file} has an internal auth link`)
   }
+  const lib = await read(new URL('../src/lib/app.ts', import.meta.url))
+  assert.match(lib, /LOGIN_URL = `\$\{APP_URL\}\/login`/)
   const layout = await read(new URL('../src/components/Layout.tsx', import.meta.url))
-  assert.match(layout, /to="\/signin"/)
-  const signin = await read(new URL('../src/pages/Signin.tsx', import.meta.url))
-  assert.match(signin, /\$\{APP_URL\}\/login/)
+  assert.match(layout, /href=\{LOGIN_URL\}/)
+  const app = await read(new URL('../src/App.tsx', import.meta.url))
+  assert.doesNotMatch(app, /signin/i)
 })
 
 test('APP_URL defaults to the app host and the contact email is set', async () => {
